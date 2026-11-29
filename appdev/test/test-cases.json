@@ -1,0 +1,4185 @@
+{
+ "meta": {
+  "application_id": "com.facelut.studio",
+  "spec_version": "R1.8.2",
+  "design": "appdev\\design\\ui-design.html",
+  "start_page": "P1"
+ },
+ "tcs": [
+  {
+   "id": "TC-P1-btn_import_photos-click",
+   "fr": "FR-001",
+   "page": "P1",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_import_photos",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_import_photos"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P1-btn_delete_photos-click",
+   "fr": "FR-026",
+   "page": "P1",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_delete_photos",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_delete_photos"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P1-photo_item-longpress",
+   "fr": "FR-003",
+   "page": "P1",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "photo_item",
+    "on": "longpress",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/photo_item_p1"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P1-photo_item-click",
+   "fr": "FR-003",
+   "page": "P1",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "photo_item",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/photo_item_p1"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P1-resume_banner-click",
+   "fr": "FR-011",
+   "page": "P1",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "resume_banner",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/resume_banner"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P4",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P4": {
+      "testTag": "com.facelut.studio:id/page_P4",
+      "visible": true
+     },
+     "batch_back": {
+      "testTag": "com.facelut.studio:id/batch_back",
+      "visible": true
+     },
+     "batch_title": {
+      "testTag": "com.facelut.studio:id/batch_title",
+      "visible": true
+     },
+     "btn_start": {
+      "testTag": "com.facelut.studio:id/btn_start",
+      "visible": false
+     },
+     "batch_working": {
+      "testTag": "com.facelut.studio:id/batch_working",
+      "visible": true,
+      "text": "效果\n            \n            进度 0 / 12\n            \n            状态日志\n            \n              \n            \n            缩略图进度\n            \n              \n            \n                  ✓\n                  ✓\n                  —\n                  ✓\n                  —\n                  ✓\n            \n              暂停\n              继续\n              停止"
+     },
+     "live_preview": {
+      "testTag": "com.facelut.studio:id/live_preview",
+      "visible": true
+     },
+     "progress_fill": {
+      "testTag": "com.facelut.studio:id/progress_fill",
+      "visible": true
+     },
+     "log_list": {
+      "testTag": "com.facelut.studio:id/log_list",
+      "visible": true
+     },
+     "thumb_strip": {
+      "testTag": "com.facelut.studio:id/thumb_strip",
+      "visible": true
+     },
+     "thumb_item_p1": {
+      "testTag": "com.facelut.studio:id/thumb_item_p1",
+      "visible": true
+     },
+     "thumb_item_p2": {
+      "testTag": "com.facelut.studio:id/thumb_item_p2",
+      "visible": true
+     },
+     "thumb_item_p3": {
+      "testTag": "com.facelut.studio:id/thumb_item_p3",
+      "visible": true
+     },
+     "thumb_item_p4": {
+      "testTag": "com.facelut.studio:id/thumb_item_p4",
+      "visible": true
+     },
+     "thumb_item_p5": {
+      "testTag": "com.facelut.studio:id/thumb_item_p5",
+      "visible": true
+     },
+     "thumb_item_p6": {
+      "testTag": "com.facelut.studio:id/thumb_item_p6",
+      "visible": true
+     },
+     "btn_pause": {
+      "testTag": "com.facelut.studio:id/btn_pause",
+      "visible": false
+     },
+     "btn_resume": {
+      "testTag": "com.facelut.studio:id/btn_resume",
+      "visible": true
+     },
+     "btn_stop": {
+      "testTag": "com.facelut.studio:id/btn_stop",
+      "visible": true
+     },
+     "done_banner": {
+      "testTag": "com.facelut.studio:id/done_banner",
+      "visible": false,
+      "text": "批量转换完成\n            成功 12 / 12 张 · 跳提亮 4 张"
+     },
+     "done_title": {
+      "testTag": "com.facelut.studio:id/done_title",
+      "visible": false
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": false
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-back_btn-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "back_btn",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/back_btn"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-hold_face-pointerdown",
+   "fr": "FR-006",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "hold_face",
+    "on": "pointerdown",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/hold_face"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-hold_face-pointerup",
+   "fr": "FR-006",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "hold_face",
+    "on": "pointerup",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/hold_face"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-hold_original-pointerdown",
+   "fr": "FR-006",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "hold_original",
+    "on": "pointerdown",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/hold_original"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-hold_original-pointerup",
+   "fr": "FR-006",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "hold_original",
+    "on": "pointerup",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/hold_original"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-btn_rotate-click",
+   "fr": "FR-019",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_rotate",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_rotate"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_exposure-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_exposure",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/param_exposure"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_contrast-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_contrast",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/param_contrast"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_saturation-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_saturation",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/param_saturation"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_temperature-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_temperature",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/param_temperature"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_highlights-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_highlights",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/param_highlights"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_shadows-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_shadows",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/param_shadows"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-param_slider-input",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "param_slider",
+    "on": "input",
+    "index": 0,
+    "value": "test",
+    "testTag": "com.facelut.studio:id/param_slider"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-curve_linear-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "curve_linear",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/curve_linear"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-curve_s-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "curve_s",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/curve_s"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-curve_lift-click",
+   "fr": "FR-005",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "curve_lift",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/curve_lift"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-btn_restore-click",
+   "fr": "FR-018",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 custom 无法自动断言；无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_restore",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_restore"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-btn_back_gallery-click",
+   "fr": "FR-008",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_back_gallery",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_back_gallery"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-btn_go_batch-click",
+   "fr": "FR-008",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_go_batch",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_go_batch"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P4",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P4": {
+      "testTag": "com.facelut.studio:id/page_P4",
+      "visible": true
+     },
+     "batch_back": {
+      "testTag": "com.facelut.studio:id/batch_back",
+      "visible": true
+     },
+     "batch_title": {
+      "testTag": "com.facelut.studio:id/batch_title",
+      "visible": true
+     },
+     "btn_start": {
+      "testTag": "com.facelut.studio:id/btn_start",
+      "visible": true
+     },
+     "batch_working": {
+      "testTag": "com.facelut.studio:id/batch_working",
+      "visible": false,
+      "text": "效果\n            \n            进度 0 / 12\n            \n            状态日志\n            \n              \n            \n            缩略图进度\n            \n              \n            \n                  ✓\n                  ✓\n                  —\n                  ✓\n                  —\n                  ✓\n            \n              暂停\n              继续\n              停止"
+     },
+     "live_preview": {
+      "testTag": "com.facelut.studio:id/live_preview",
+      "visible": false
+     },
+     "progress_fill": {
+      "testTag": "com.facelut.studio:id/progress_fill",
+      "visible": false
+     },
+     "log_list": {
+      "testTag": "com.facelut.studio:id/log_list",
+      "visible": false
+     },
+     "thumb_strip": {
+      "testTag": "com.facelut.studio:id/thumb_strip",
+      "visible": false
+     },
+     "thumb_item_p1": {
+      "testTag": "com.facelut.studio:id/thumb_item_p1",
+      "visible": false
+     },
+     "thumb_item_p2": {
+      "testTag": "com.facelut.studio:id/thumb_item_p2",
+      "visible": false
+     },
+     "thumb_item_p3": {
+      "testTag": "com.facelut.studio:id/thumb_item_p3",
+      "visible": false
+     },
+     "thumb_item_p4": {
+      "testTag": "com.facelut.studio:id/thumb_item_p4",
+      "visible": false
+     },
+     "thumb_item_p5": {
+      "testTag": "com.facelut.studio:id/thumb_item_p5",
+      "visible": false
+     },
+     "thumb_item_p6": {
+      "testTag": "com.facelut.studio:id/thumb_item_p6",
+      "visible": false
+     },
+     "btn_pause": {
+      "testTag": "com.facelut.studio:id/btn_pause",
+      "visible": false
+     },
+     "btn_resume": {
+      "testTag": "com.facelut.studio:id/btn_resume",
+      "visible": false
+     },
+     "btn_stop": {
+      "testTag": "com.facelut.studio:id/btn_stop",
+      "visible": false
+     },
+     "done_banner": {
+      "testTag": "com.facelut.studio:id/done_banner",
+      "visible": false,
+      "text": "批量转换完成\n            成功 12 / 12 张 · 跳提亮 4 张"
+     },
+     "done_title": {
+      "testTag": "com.facelut.studio:id/done_title",
+      "visible": false
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": false
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P4-batch_back-click",
+   "fr": "FR-009",
+   "page": "P4",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "batch_back",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/batch_back"
+   },
+   "path": [
+    {
+     "el": "resume_banner",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/resume_banner"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P4-btn_start-click",
+   "fr": "FR-009",
+   "page": "P4",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_start",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_start"
+   },
+   "path": [
+    {
+     "el": "resume_banner",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/resume_banner"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 2000,
+   "expected": {
+    "page": "P4",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P4": {
+      "testTag": "com.facelut.studio:id/page_P4",
+      "visible": true
+     },
+     "batch_back": {
+      "testTag": "com.facelut.studio:id/batch_back",
+      "visible": true
+     },
+     "batch_title": {
+      "testTag": "com.facelut.studio:id/batch_title",
+      "visible": true
+     },
+     "btn_start": {
+      "testTag": "com.facelut.studio:id/btn_start",
+      "visible": true
+     },
+     "batch_working": {
+      "testTag": "com.facelut.studio:id/batch_working",
+      "visible": false,
+      "text": "效果\n            \n            进度 12 / 12\n            \n            状态日志\n            \n              \n            00:01 IMG_0001.jpg 已导出00:02 IMG_0003.jpg 无人脸 → 跳过提亮00:03 IMG_0005.jpg 无人脸 → 跳过提亮00:05 IMG_0012.jpg 已导出\n            缩略图进度\n            \n              \n            \n                  ✓\n                  ✓\n                  —\n                  ✓\n                  —\n                  ✓\n            \n              暂停\n              继续\n              停止"
+     },
+     "live_preview": {
+      "testTag": "com.facelut.studio:id/live_preview",
+      "visible": false
+     },
+     "progress_fill": {
+      "testTag": "com.facelut.studio:id/progress_fill",
+      "visible": false
+     },
+     "log_list": {
+      "testTag": "com.facelut.studio:id/log_list",
+      "visible": false
+     },
+     "log_item_l1": {
+      "testTag": "com.facelut.studio:id/log_item_l1",
+      "visible": false
+     },
+     "log_item_l2": {
+      "testTag": "com.facelut.studio:id/log_item_l2",
+      "visible": false
+     },
+     "log_item_l3": {
+      "testTag": "com.facelut.studio:id/log_item_l3",
+      "visible": false
+     },
+     "log_item_l4": {
+      "testTag": "com.facelut.studio:id/log_item_l4",
+      "visible": false
+     },
+     "thumb_strip": {
+      "testTag": "com.facelut.studio:id/thumb_strip",
+      "visible": false
+     },
+     "thumb_item_p1": {
+      "testTag": "com.facelut.studio:id/thumb_item_p1",
+      "visible": false
+     },
+     "thumb_item_p2": {
+      "testTag": "com.facelut.studio:id/thumb_item_p2",
+      "visible": false
+     },
+     "thumb_item_p3": {
+      "testTag": "com.facelut.studio:id/thumb_item_p3",
+      "visible": false
+     },
+     "thumb_item_p4": {
+      "testTag": "com.facelut.studio:id/thumb_item_p4",
+      "visible": false
+     },
+     "thumb_item_p5": {
+      "testTag": "com.facelut.studio:id/thumb_item_p5",
+      "visible": false
+     },
+     "thumb_item_p6": {
+      "testTag": "com.facelut.studio:id/thumb_item_p6",
+      "visible": false
+     },
+     "btn_pause": {
+      "testTag": "com.facelut.studio:id/btn_pause",
+      "visible": false
+     },
+     "btn_resume": {
+      "testTag": "com.facelut.studio:id/btn_resume",
+      "visible": false
+     },
+     "btn_stop": {
+      "testTag": "com.facelut.studio:id/btn_stop",
+      "visible": false
+     },
+     "done_banner": {
+      "testTag": "com.facelut.studio:id/done_banner",
+      "visible": true,
+      "text": "批量转换完成\n            成功 12 / 12 张 · 跳提亮 4 张"
+     },
+     "done_title": {
+      "testTag": "com.facelut.studio:id/done_title",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": false
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P4-btn_pause-click",
+   "fr": "FR-010",
+   "page": "P4",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_pause",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_pause"
+   },
+   "path": [
+    {
+     "el": "resume_banner",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/resume_banner"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P4",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P4": {
+      "testTag": "com.facelut.studio:id/page_P4",
+      "visible": true
+     },
+     "batch_back": {
+      "testTag": "com.facelut.studio:id/batch_back",
+      "visible": true
+     },
+     "batch_title": {
+      "testTag": "com.facelut.studio:id/batch_title",
+      "visible": true
+     },
+     "btn_start": {
+      "testTag": "com.facelut.studio:id/btn_start",
+      "visible": false
+     },
+     "batch_working": {
+      "testTag": "com.facelut.studio:id/batch_working",
+      "visible": true,
+      "text": "效果\n            \n            进度 0 / 12\n            \n            状态日志\n            \n              \n            \n            缩略图进度\n            \n              \n            \n                  ✓\n                  ✓\n                  —\n                  ✓\n                  —\n                  ✓\n            \n              暂停\n              继续\n              停止"
+     },
+     "live_preview": {
+      "testTag": "com.facelut.studio:id/live_preview",
+      "visible": true
+     },
+     "progress_fill": {
+      "testTag": "com.facelut.studio:id/progress_fill",
+      "visible": true
+     },
+     "log_list": {
+      "testTag": "com.facelut.studio:id/log_list",
+      "visible": true
+     },
+     "thumb_strip": {
+      "testTag": "com.facelut.studio:id/thumb_strip",
+      "visible": true
+     },
+     "thumb_item_p1": {
+      "testTag": "com.facelut.studio:id/thumb_item_p1",
+      "visible": true
+     },
+     "thumb_item_p2": {
+      "testTag": "com.facelut.studio:id/thumb_item_p2",
+      "visible": true
+     },
+     "thumb_item_p3": {
+      "testTag": "com.facelut.studio:id/thumb_item_p3",
+      "visible": true
+     },
+     "thumb_item_p4": {
+      "testTag": "com.facelut.studio:id/thumb_item_p4",
+      "visible": true
+     },
+     "thumb_item_p5": {
+      "testTag": "com.facelut.studio:id/thumb_item_p5",
+      "visible": true
+     },
+     "thumb_item_p6": {
+      "testTag": "com.facelut.studio:id/thumb_item_p6",
+      "visible": true
+     },
+     "btn_pause": {
+      "testTag": "com.facelut.studio:id/btn_pause",
+      "visible": false
+     },
+     "btn_resume": {
+      "testTag": "com.facelut.studio:id/btn_resume",
+      "visible": true
+     },
+     "btn_stop": {
+      "testTag": "com.facelut.studio:id/btn_stop",
+      "visible": true
+     },
+     "done_banner": {
+      "testTag": "com.facelut.studio:id/done_banner",
+      "visible": false,
+      "text": "批量转换完成\n            成功 12 / 12 张 · 跳提亮 4 张"
+     },
+     "done_title": {
+      "testTag": "com.facelut.studio:id/done_title",
+      "visible": false
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": false
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P4-btn_resume-click",
+   "fr": "FR-010",
+   "page": "P4",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_resume",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_resume"
+   },
+   "path": [
+    {
+     "el": "resume_banner",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/resume_banner"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 2000,
+   "expected": {
+    "page": "P4",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P4": {
+      "testTag": "com.facelut.studio:id/page_P4",
+      "visible": true
+     },
+     "batch_back": {
+      "testTag": "com.facelut.studio:id/batch_back",
+      "visible": true
+     },
+     "batch_title": {
+      "testTag": "com.facelut.studio:id/batch_title",
+      "visible": true
+     },
+     "btn_start": {
+      "testTag": "com.facelut.studio:id/btn_start",
+      "visible": true
+     },
+     "batch_working": {
+      "testTag": "com.facelut.studio:id/batch_working",
+      "visible": false,
+      "text": "效果\n            \n            进度 12 / 12\n            \n            状态日志\n            \n              \n            00:01 IMG_0001.jpg 已导出00:02 IMG_0003.jpg 无人脸 → 跳过提亮00:03 IMG_0005.jpg 无人脸 → 跳过提亮00:05 IMG_0012.jpg 已导出\n            缩略图进度\n            \n              \n            \n                  ✓\n                  ✓\n                  —\n                  ✓\n                  —\n                  ✓\n            \n              暂停\n              继续\n              停止"
+     },
+     "live_preview": {
+      "testTag": "com.facelut.studio:id/live_preview",
+      "visible": false
+     },
+     "progress_fill": {
+      "testTag": "com.facelut.studio:id/progress_fill",
+      "visible": false
+     },
+     "log_list": {
+      "testTag": "com.facelut.studio:id/log_list",
+      "visible": false
+     },
+     "log_item_l1": {
+      "testTag": "com.facelut.studio:id/log_item_l1",
+      "visible": false
+     },
+     "log_item_l2": {
+      "testTag": "com.facelut.studio:id/log_item_l2",
+      "visible": false
+     },
+     "log_item_l3": {
+      "testTag": "com.facelut.studio:id/log_item_l3",
+      "visible": false
+     },
+     "log_item_l4": {
+      "testTag": "com.facelut.studio:id/log_item_l4",
+      "visible": false
+     },
+     "thumb_strip": {
+      "testTag": "com.facelut.studio:id/thumb_strip",
+      "visible": false
+     },
+     "thumb_item_p1": {
+      "testTag": "com.facelut.studio:id/thumb_item_p1",
+      "visible": false
+     },
+     "thumb_item_p2": {
+      "testTag": "com.facelut.studio:id/thumb_item_p2",
+      "visible": false
+     },
+     "thumb_item_p3": {
+      "testTag": "com.facelut.studio:id/thumb_item_p3",
+      "visible": false
+     },
+     "thumb_item_p4": {
+      "testTag": "com.facelut.studio:id/thumb_item_p4",
+      "visible": false
+     },
+     "thumb_item_p5": {
+      "testTag": "com.facelut.studio:id/thumb_item_p5",
+      "visible": false
+     },
+     "thumb_item_p6": {
+      "testTag": "com.facelut.studio:id/thumb_item_p6",
+      "visible": false
+     },
+     "btn_pause": {
+      "testTag": "com.facelut.studio:id/btn_pause",
+      "visible": false
+     },
+     "btn_resume": {
+      "testTag": "com.facelut.studio:id/btn_resume",
+      "visible": false
+     },
+     "btn_stop": {
+      "testTag": "com.facelut.studio:id/btn_stop",
+      "visible": false
+     },
+     "done_banner": {
+      "testTag": "com.facelut.studio:id/done_banner",
+      "visible": true,
+      "text": "批量转换完成\n            成功 12 / 12 张 · 跳提亮 4 张"
+     },
+     "done_title": {
+      "testTag": "com.facelut.studio:id/done_title",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": false
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P4-btn_stop-click",
+   "fr": "FR-010",
+   "page": "P4",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_stop",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_stop"
+   },
+   "path": [
+    {
+     "el": "resume_banner",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/resume_banner"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P4",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P4": {
+      "testTag": "com.facelut.studio:id/page_P4",
+      "visible": true
+     },
+     "batch_back": {
+      "testTag": "com.facelut.studio:id/batch_back",
+      "visible": true
+     },
+     "batch_title": {
+      "testTag": "com.facelut.studio:id/batch_title",
+      "visible": true
+     },
+     "btn_start": {
+      "testTag": "com.facelut.studio:id/btn_start",
+      "visible": true
+     },
+     "batch_working": {
+      "testTag": "com.facelut.studio:id/batch_working",
+      "visible": false,
+      "text": "效果\n            \n            进度 0 / 12\n            \n            状态日志\n            \n              \n            \n            缩略图进度\n            \n              \n            \n                  ✓\n                  ✓\n                  —\n                  ✓\n                  —\n                  ✓\n            \n              暂停\n              继续\n              停止"
+     },
+     "live_preview": {
+      "testTag": "com.facelut.studio:id/live_preview",
+      "visible": false
+     },
+     "progress_fill": {
+      "testTag": "com.facelut.studio:id/progress_fill",
+      "visible": false
+     },
+     "log_list": {
+      "testTag": "com.facelut.studio:id/log_list",
+      "visible": false
+     },
+     "thumb_strip": {
+      "testTag": "com.facelut.studio:id/thumb_strip",
+      "visible": false
+     },
+     "thumb_item_p1": {
+      "testTag": "com.facelut.studio:id/thumb_item_p1",
+      "visible": false
+     },
+     "thumb_item_p2": {
+      "testTag": "com.facelut.studio:id/thumb_item_p2",
+      "visible": false
+     },
+     "thumb_item_p3": {
+      "testTag": "com.facelut.studio:id/thumb_item_p3",
+      "visible": false
+     },
+     "thumb_item_p4": {
+      "testTag": "com.facelut.studio:id/thumb_item_p4",
+      "visible": false
+     },
+     "thumb_item_p5": {
+      "testTag": "com.facelut.studio:id/thumb_item_p5",
+      "visible": false
+     },
+     "thumb_item_p6": {
+      "testTag": "com.facelut.studio:id/thumb_item_p6",
+      "visible": false
+     },
+     "btn_pause": {
+      "testTag": "com.facelut.studio:id/btn_pause",
+      "visible": false
+     },
+     "btn_resume": {
+      "testTag": "com.facelut.studio:id/btn_resume",
+      "visible": false
+     },
+     "btn_stop": {
+      "testTag": "com.facelut.studio:id/btn_stop",
+      "visible": false
+     },
+     "done_banner": {
+      "testTag": "com.facelut.studio:id/done_banner",
+      "visible": false,
+      "text": "批量转换完成\n            成功 12 / 12 张 · 跳提亮 4 张"
+     },
+     "done_title": {
+      "testTag": "com.facelut.studio:id/done_title",
+      "visible": false
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": false
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": false
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P2-boost_slider-input",
+   "fr": "FR-007",
+   "page": "P2",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "无法从起始页到达 (P2, None)",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "boost_slider",
+    "on": "input",
+    "index": 0,
+    "value": "test",
+    "testTag": "com.facelut.studio:id/boost_slider"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P5-suffix_input-input",
+   "fr": "FR-012",
+   "page": "P5",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "suffix_input",
+    "on": "input",
+    "index": 0,
+    "value": "test",
+    "testTag": "com.facelut.studio:id/suffix_input"
+   },
+   "path": [
+    {
+     "el": "tab_settings",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/tab_settings"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": true
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": false
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P5-fmt_switch-toggle",
+   "fr": "FR-012",
+   "page": "P5",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "fmt_switch",
+    "on": "toggle",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/fmt_switch"
+   },
+   "path": [
+    {
+     "el": "tab_settings",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/tab_settings"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": false
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": false
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P5-conc_1-click",
+   "fr": "FR-015",
+   "page": "P5",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "conc_1",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/conc_1"
+   },
+   "path": [
+    {
+     "el": "tab_settings",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/tab_settings"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": true
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": false
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P5-conc_2-click",
+   "fr": "FR-015",
+   "page": "P5",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "conc_2",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/conc_2"
+   },
+   "path": [
+    {
+     "el": "tab_settings",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/tab_settings"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": true
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": false
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P5-log_switch-toggle",
+   "fr": "FR-016",
+   "page": "P5",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "log_switch",
+    "on": "toggle",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/log_switch"
+   },
+   "path": [
+    {
+     "el": "tab_settings",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/tab_settings"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": true
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": true
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P5-btn_export_log-click",
+   "fr": "FR-016",
+   "page": "P5",
+   "dialog": null,
+   "mode": "manual",
+   "reason": "动作 toast 无法自动断言",
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "btn_export_log",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/btn_export_log"
+   },
+   "path": [
+    {
+     "el": "tab_settings",
+     "on": "click",
+     "index": 0,
+     "testTag": "com.facelut.studio:id/tab_settings"
+    }
+   ],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": "已导出诊断日志",
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": true
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": false
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P1-tab_gallery-click",
+   "fr": "",
+   "page": "P1",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "tab_gallery",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/tab_gallery"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P1",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P1": {
+      "testTag": "com.facelut.studio:id/page_P1",
+      "visible": true
+     },
+     "gallery_title": {
+      "testTag": "com.facelut.studio:id/gallery_title",
+      "visible": true
+     },
+     "resume_banner": {
+      "testTag": "com.facelut.studio:id/resume_banner",
+      "visible": false
+     },
+     "resume_text": {
+      "testTag": "com.facelut.studio:id/resume_text",
+      "visible": false
+     },
+     "btn_import_photos": {
+      "testTag": "com.facelut.studio:id/btn_import_photos",
+      "visible": true
+     },
+     "btn_delete_photos": {
+      "testTag": "com.facelut.studio:id/btn_delete_photos",
+      "visible": true
+     },
+     "sel_count": {
+      "testTag": "com.facelut.studio:id/sel_count",
+      "visible": false
+     },
+     "photo_grid": {
+      "testTag": "com.facelut.studio:id/photo_grid",
+      "visible": true
+     },
+     "photo_item_p1": {
+      "testTag": "com.facelut.studio:id/photo_item_p1",
+      "visible": true
+     },
+     "photo_item_p2": {
+      "testTag": "com.facelut.studio:id/photo_item_p2",
+      "visible": true
+     },
+     "photo_item_p3": {
+      "testTag": "com.facelut.studio:id/photo_item_p3",
+      "visible": true
+     },
+     "photo_item_p4": {
+      "testTag": "com.facelut.studio:id/photo_item_p4",
+      "visible": true
+     },
+     "photo_item_p5": {
+      "testTag": "com.facelut.studio:id/photo_item_p5",
+      "visible": true
+     },
+     "photo_item_p6": {
+      "testTag": "com.facelut.studio:id/photo_item_p6",
+      "visible": true
+     },
+     "photo_item_p7": {
+      "testTag": "com.facelut.studio:id/photo_item_p7",
+      "visible": true
+     },
+     "photo_item_p8": {
+      "testTag": "com.facelut.studio:id/photo_item_p8",
+      "visible": true
+     },
+     "photo_item_p9": {
+      "testTag": "com.facelut.studio:id/photo_item_p9",
+      "visible": true
+     },
+     "photo_item_p10": {
+      "testTag": "com.facelut.studio:id/photo_item_p10",
+      "visible": true
+     },
+     "photo_item_p11": {
+      "testTag": "com.facelut.studio:id/photo_item_p11",
+      "visible": true
+     },
+     "photo_item_p12": {
+      "testTag": "com.facelut.studio:id/photo_item_p12",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  },
+  {
+   "id": "TC-P1-tab_settings-click",
+   "fr": "",
+   "page": "P1",
+   "dialog": null,
+   "mode": "auto",
+   "reason": null,
+   "dialog_inputs": [],
+   "trigger": {
+    "el": "tab_settings",
+    "on": "click",
+    "index": 0,
+    "value": null,
+    "testTag": "com.facelut.studio:id/tab_settings"
+   },
+   "path": [],
+   "filled_inputs": {},
+   "wait_ms": 600,
+   "expected": {
+    "page": "P5",
+    "dialog": null,
+    "toast": null,
+    "dialog_testTag": null,
+    "elements": {
+     "page_P5": {
+      "testTag": "com.facelut.studio:id/page_P5",
+      "visible": true
+     },
+     "settings_title": {
+      "testTag": "com.facelut.studio:id/settings_title",
+      "visible": true
+     },
+     "suffix_input": {
+      "testTag": "com.facelut.studio:id/suffix_input",
+      "visible": true
+     },
+     "fmt_switch": {
+      "testTag": "com.facelut.studio:id/fmt_switch",
+      "visible": true,
+      "checked": true
+     },
+     "conc_1": {
+      "testTag": "com.facelut.studio:id/conc_1",
+      "visible": true
+     },
+     "conc_2": {
+      "testTag": "com.facelut.studio:id/conc_2",
+      "visible": true
+     },
+     "log_switch": {
+      "testTag": "com.facelut.studio:id/log_switch",
+      "visible": true,
+      "checked": false
+     },
+     "btn_export_log": {
+      "testTag": "com.facelut.studio:id/btn_export_log",
+      "visible": true
+     },
+     "tab_gallery": {
+      "testTag": "com.facelut.studio:id/tab_gallery",
+      "visible": true
+     },
+     "tab_settings": {
+      "testTag": "com.facelut.studio:id/tab_settings",
+      "visible": true
+     }
+    }
+   }
+  }
+ ],
+ "summary": {
+  "total": 38,
+  "auto": 13,
+  "manual": 25
+ },
+ "warnings": []
+}

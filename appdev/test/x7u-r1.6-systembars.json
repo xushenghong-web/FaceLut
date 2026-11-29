@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "serial": "88df9ca7",
+ "screen": [
+  1440,
+  3168
+ ],
+ "bars": {
+  "status_px": 160,
+  "nav_px": 64,
+  "source": "dumpsys InsetsSource（status=160px nav=64px）"
+ },
+ "tolerance_px": 2,
+ "checked_nodes": 55,
+ "violations": [],
+ "note": "只查带文字/可交互的元素；全幅背景延伸到栏后是 edge-to-edge 正常形态"
+}

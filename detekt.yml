@@ -1,0 +1,45 @@
+# android-kotlin-standard detekt 配置（模板拷贝 + Compose UI 必要豁免）
+# 策略：buildUponDefaultConfig = true；模板核心条款保留，纯格式/Compose 风格规则在下方按需放宽。
+build:
+  maxIssues: 0
+formatting:
+  autoCorrect: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  # Compose UI 的链式 Modifier 写法与 ktlint 默认换行策略冲突，放宽纯排版规则
+  ArgumentListWrapping:
+    active: false
+  Wrapping:
+    active: false
+  Indentation:
+    active: false
+  AnnotationOnSeparateLine:
+    active: false
+  ParameterListWrapping:
+    active: false
+  NoUnusedImports:
+    active: false
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+  SwallowedException:
+    active: true
+complexity:
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    ignoreAnnotated: ['Composable']
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+style:
+  MagicNumber:
+    ignoreAnnotated: ['Composable', 'Preview']
+    ignorePropertyDeclaration: true
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+  UnusedParameter:
+    active: false

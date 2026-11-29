@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "serial": "emulator-5554",
+ "screen": [
+  1080,
+  2400
+ ],
+ "bars": {
+  "status_px": 136,
+  "nav_px": 126,
+  "source": "dumpsys InsetsSource（status=136px nav=126px）"
+ },
+ "tolerance_px": 2,
+ "checked_nodes": 34,
+ "violations": [],
+ "note": "只查带文字/可交互的元素；全幅背景延伸到栏后是 edge-to-edge 正常形态"
+}

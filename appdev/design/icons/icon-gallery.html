@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- icon-gallery.html — 应用图标候选预览页骨架（android-app-builder Stage 1）
+     使用规则（生成真实候选页时保留本结构，替换 CANDIDATES 数组内容）：
+     1. 每个候选一段 SVG 源码，viewBox 必须是 0 0 108 108，图形内容限制在
+        中心 66x66 安全区（超出会被启动器形状 mask 裁掉）。
+     2. 页面自动渲染：桌面模拟（壁纸+干扰图标+名称）、圆形/圆角方/方圆三种
+        mask、192px 大图、安全区叠加开关、单选 + 备注。
+     3. 用户选定后点"导出选择"，把 JSON 回填 requirement.md 元数据表"图标方案"。
+     4. 单文件自包含，双击可开，禁止外链。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>应用图标候选 — FaceLut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F3F4F6; color: #1A1C1E; font: 14px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif; padding: 24px; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  header h1 { font-size: 18px; }
+  header button { border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer;
+    background: #1E88E5; color: #fff; font-size: 14px; }
+  header label { cursor: pointer; user-select: none; }
+  #grid { display: flex; flex-wrap: wrap; gap: 20px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; width: 300px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .card.sel { outline: 3px solid #1E88E5; }
+  .card h2 { font-size: 15px; margin-bottom: 10px; }
+  .row { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 12px; }
+  .icon { width: 96px; height: 96px; position: relative; flex: none; }
+  .icon svg { width: 100%; height: 100%; display: block; }
+  /* 启动器形状 mask 预览（重叠在 96px 图标上裁切） */
+  .icon.mask-circle    { border-radius: 50%; overflow: hidden; }
+  .icon.mask-rounded   { border-radius: 22px; overflow: hidden; }
+  .icon.mask-squircle  { border-radius: 27%; overflow: hidden; }
+  .safe::after { content: ""; position: absolute; left: 50%; top: 50%;
+    width: 58.7px; height: 58.7px; transform: translate(-50%,-50%);
+    border: 1px dashed rgba(255,0,90,.85); border-radius: 50%; z-index: 2; }
+  .mini { text-align: center; font-size: 11px; color: #5F6368; }
+  /* 桌面模拟：壁纸 + 干扰图标 + 名称 */
+  .desktop { width: 100%; height: 150px; border-radius: 10px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #74A8E8 0%, #9F7BE0 55%, #E9A0B4 100%);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; margin-bottom: 12px; }
+  .desktop .others { position: absolute; top: 10px; left: 10px; display: flex; gap: 12px; opacity: .55; }
+  .desktop .others i { width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,.85); display: block; }
+  .desktop .appcell { text-align: center; }
+  .desktop .appcell .icon { width: 52px; height: 52px; }
+  .desktop .appcell .icon.mask-rounded { border-radius: 12px; }
+  .desktop .appcell span { font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); display: block; margin-top: 3px; }
+  textarea { width: 100%; height: 44px; border: 1px solid #DDD; border-radius: 8px;
+    padding: 6px 8px; font: 12px/1.4 inherit; resize: vertical; }
+  .pick { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
+  #result { margin-top: 18px; display: none; }
+  #result textarea { height: 90px; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>应用图标候选</h1>
+  <label><input type="checkbox" id="safe-toggle"> 安全区叠加（66/108 圆）</label>
+  <label>预览 mask
+    <select id="mask-sel">
+      <option value="">无（原始 108 画布）</option>
+      <option value="mask-circle" selected>圆形</option>
+      <option value="mask-rounded">圆角方</option>
+      <option value="mask-squircle">方圆（Pixel 风）</option>
+    </select></label>
+  <button id="export">导出选择</button>
+</header>
+<div id="grid"></div>
+<div id="result"><h2 style="font-size:15px;margin-bottom:8px;">选择结果（回填 requirement.md）</h2>
+  <textarea id="result-json" readonly></textarea></div>
+
+<script>
+/* ===== 候选数组：AI 生成 4-6 个候选后填到这里（替换示例） ===== */
+var APP_NAME = "FaceLut";
+var CANDIDATES = [
+  {
+    "id": "candidate-1-face-light",
+    "name": "暖光人脸",
+    "note": "暖橙渐变底 + 白色人脸，最贴合提亮主功能",
+    "svg": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c1bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#FFD08A\"/><stop offset=\"1\" stop-color=\"#E4822B\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"108\" height=\"108\" fill=\"url(#c1bg)\"/>\n  <circle cx=\"54\" cy=\"54\" r=\"31\" fill=\"#FFF6E8\" opacity=\".16\"/>\n  <path d=\"M54 34c-6.6 0-11.5 4.9-11.5 11.6v5.8c0 6.8 4.9 12.6 11.5 12.6s11.5-5.8 11.5-12.6v-5.8c0-6.7-4.9-11.6-11.5-11.6z\" fill=\"#FFF9EF\"/>\n  <path d=\"M48.6 49.5h.2M59.4 49.5h.2\" stroke=\"#C96A1F\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n  <path d=\"M49.5 57.5c2.8 2.8 6.2 2.8 9 0\" stroke=\"#C96A1F\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/>\n  <path d=\"M54 27.5v-5M39.5 32.5l-4-4.5M68.5 32.5l4-4.5\" stroke=\"#FFF9EF\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".85\"/>\n</svg>"
+  },
+  {
+    "id": "candidate-2-fl-monogram",
+    "name": "FL 字母",
+    "note": "深底字母组合，识别度高但功能语义弱",
+    "svg": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c2bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2A1B12\"/><stop offset=\"1\" stop-color=\"#4A2A16\"/>\n    </linearGradient>\n    <linearGradient id=\"c2fg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#FFD694\"/><stop offset=\"1\" stop-color=\"#E88B33\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"108\" height=\"108\" fill=\"url(#c2bg)\"/>\n  <rect x=\"21\" y=\"21\" width=\"66\" height=\"66\" rx=\"18\" fill=\"none\" stroke=\"url(#c2fg)\" stroke-width=\"2.5\" opacity=\".75\"/>\n  <path d=\"M40 36v36M40 36h20M40 53h16\" stroke=\"url(#c2fg)\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/>\n  <path d=\"M64 36v36h20\" stroke=\"#FFF4E2\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\n</svg>"
+  },
+  {
+    "id": "candidate-3-face-levels",
+    "name": "人脸色阶",
+    "note": "人脸 + 四段色阶，呼应调色与批量",
+    "svg": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"108\" height=\"108\" fill=\"#FFF3E2\"/>\n  <circle cx=\"54\" cy=\"52\" r=\"28\" fill=\"#F2A93B\"/>\n  <path d=\"M54 33c-5.5 0-9.5 4.1-9.5 9.7v4.8c0 5.7 4 10.5 9.5 10.5s9.5-4.8 9.5-10.5v-4.8c0-5.6-4-9.7-9.5-9.7z\" fill=\"#FFF9EF\"/>\n  <path d=\"M49.5 46h.2M58.5 46h.2\" stroke=\"#B96A15\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n  <path d=\"M50.5 53c2.2 2.2 4.8 2.2 7 0\" stroke=\"#B96A15\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"/>\n  <rect x=\"27\" y=\"76\" width=\"12\" height=\"5\" rx=\"2.5\" fill=\"#E4822B\"/>\n  <rect x=\"42\" y=\"76\" width=\"12\" height=\"5\" rx=\"2.5\" fill=\"#F2A93B\"/>\n  <rect x=\"57\" y=\"76\" width=\"12\" height=\"5\" rx=\"2.5\" fill=\"#F7C56B\"/>\n  <rect x=\"72\" y=\"76\" width=\"12\" height=\"5\" rx=\"2.5\" fill=\"#FFE3A8\"/>\n</svg>"
+  },
+  {
+    "id": "candidate-4-batch-grid",
+    "name": "批量网格",
+    "note": "四格递进高亮，突出批量处理",
+    "svg": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><linearGradient id=\"c4bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1E1B26\"/><stop offset=\"1\" stop-color=\"#3B2A38\"/></linearGradient></defs>\n  <rect width=\"108\" height=\"108\" fill=\"url(#c4bg)\"/>\n  <rect x=\"25\" y=\"25\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#5C4A5A\"/>\n  <rect x=\"54\" y=\"25\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#8A6A5A\"/>\n  <rect x=\"25\" y=\"54\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#B88452\"/>\n  <rect x=\"54\" y=\"54\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#F2A93B\"/>\n  <circle cx=\"66\" cy=\"66\" r=\"7.5\" fill=\"#FFF3E2\"/>\n  <path d=\"M63.2 65h.2M68.8 65h.2\" stroke=\"#B96A15\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <path d=\"M64 68.5c1.2 1.2 2.8 1.2 4 0\" stroke=\"#B96A15\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/>\n  <path d=\"M78 38l6-6M82 40l2-2\" stroke=\"#F2A93B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n</svg>"
+  },
+  {
+    "id": "candidate-5-aperture-face",
+    "name": "光圈人脸",
+    "note": "青色光圈 + 人脸，相机感强",
+    "svg": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><linearGradient id=\"c5bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0E7C86\"/><stop offset=\"1\" stop-color=\"#114B5F\"/></linearGradient></defs>\n  <rect width=\"108\" height=\"108\" fill=\"url(#c5bg)\"/>\n  <g fill=\"none\" stroke=\"#8FE3DC\" stroke-width=\"4.5\" stroke-linecap=\"round\">\n    <path d=\"M54 24L67 32\"/><path d=\"M80 38L80 51\"/><path d=\"M80 70L67 78\"/>\n    <path d=\"M54 86L41 78\"/><path d=\"M28 70L28 57\"/><path d=\"M28 38L41 30\"/>\n  </g>\n  <circle cx=\"54\" cy=\"54\" r=\"22\" fill=\"#E9FBFA\"/>\n  <path d=\"M54 41c-4.4 0-7.6 3.3-7.6 7.8v3.8c0 4.6 3.2 8.4 7.6 8.4s7.6-3.8 7.6-8.4v-3.8c0-4.5-3.2-7.8-7.6-7.8z\" fill=\"#0E7C86\"/>\n  <path d=\"M50.5 50h.2M57.5 50h.2\" stroke=\"#E9FBFA\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n  <path d=\"M51 56c1.8 1.8 4.2 1.8 6 0\" stroke=\"#E9FBFA\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/>\n</svg>"
+  },
+  {
+    "id": "candidate-6-lut-curve",
+    "name": "LUT 曲线",
+    "note": "紫色调色曲线，专业调色语义",
+    "svg": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c6bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3A2A6A\"/><stop offset=\"1\" stop-color=\"#6A3A7A\"/></linearGradient>\n    <linearGradient id=\"c6curve\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FFC978\"/><stop offset=\"1\" stop-color=\"#FF6FA8\"/></linearGradient>\n  </defs>\n  <rect width=\"108\" height=\"108\" fill=\"url(#c6bg)\"/>\n  <rect x=\"24\" y=\"24\" width=\"60\" height=\"60\" rx=\"14\" fill=\"#FFFFFF\" opacity=\".10\"/>\n  <path d=\"M30 72h48M30 72V42\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\".35\" fill=\"none\"/>\n  <path d=\"M31 70C45 68 47 48 58 44S70 38 77 36\" stroke=\"url(#c6curve)\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/>\n  <circle cx=\"58\" cy=\"44\" r=\"3.5\" fill=\"#FFF3E2\"/>\n  <circle cx=\"77\" cy=\"36\" r=\"3.5\" fill=\"#FFF3E2\"/>\n</svg>"
+  }
+];
+
+(function () {
+  var grid = document.getElementById("grid");
+  CANDIDATES.forEach(function (c) {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<h2>' + c.id + ' · ' + c.name + '</h2>' +
+      '<div class="desktop"><div class="others"><i></i><i></i><i></i></div>' +
+      '<div class="appcell"><div class="icon mask-rounded app ' + '">' + c.svg + '</div><span>' + APP_NAME + '</span></div></div>' +
+      '<div class="row">' +
+        '<div class="mini"><div class="icon mask-cand">' + c.svg + '</div>原始 108</div>' +
+        '<div class="mini"><div class="icon mask-circle big">' + c.svg + '</div>圆形</div>' +
+        '<div class="mini"><div class="icon mask-squircle big">' + c.svg + '</div>方圆</div>' +
+      '</div>' +
+      '<div class="mini" style="text-align:left;color:#5F6368;">' + (c.note || '') + '</div>' +
+      '<div class="pick"><input type="radio" name="pick" id="r-' + c.id + '" value="' + c.id + '">' +
+      '<label for="r-' + c.id + '">选这个</label></div>' +
+      '<textarea placeholder="微调备注（配色/圆角/留白…）" data-note="' + c.id + '"></textarea>';
+    grid.appendChild(card);
+  });
+  /* 大图 192px 视觉：预览行放大到 192 太占地，用 96 展示 + mask 切换即可；
+     若需要精确预览，把 .icon.big 设为 192px（此处保持紧凑） */
+
+  function eachIcon(fn) {
+    document.querySelectorAll(".mask-cand, .app").forEach(fn);
+  }
+  function applyMask() {
+    var m = document.getElementById("mask-sel").value;
+    eachIcon(function (el) {
+      el.classList.remove("mask-circle", "mask-rounded", "mask-squircle");
+      if (m) el.classList.add(m);
+    });
+  }
+  document.getElementById("mask-sel").onchange = applyMask;
+  applyMask();
+  document.getElementById("safe-toggle").onchange = function () {
+    document.querySelectorAll(".icon").forEach(function (el) {
+      el.classList.toggle("safe", this.checked);
+    }, this);
+  };
+  document.getElementById("export").onclick = function () {
+    var sel = document.querySelector('input[name="pick"]:checked');
+    if (!sel) { alert("请先选择一个候选"); return; }
+    var notes = document.querySelector('[data-note="' + sel.value + '"]').value;
+    var out = JSON.stringify({ selected: sel.value, notes: notes,
+      candidates_total: CANDIDATES.length, date: new Date().toISOString().slice(0, 10) }, null, 2);
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result-json").value = out;
+    if (navigator.clipboard) navigator.clipboard.writeText(out).catch(function () {});
+    document.querySelectorAll(".card").forEach(function (c) {
+      c.classList.toggle("sel", c.querySelector('input[value="' + sel.value + '"]') != null);
+    });
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+*.apk
+
+# IDE / local
+local.properties
+.idea/
+.codegraph/
+
+# Session memory & device guard (local-only)
+.workbuddy/
+appdev/.device_guard/
+
+# Test evidence binaries (193MB, kept locally; reports stay)
+appdev/test/shots/
+
+# Logs
+logs/
+*.log

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<!-- ui-design.html — FaceLut 可交互设计稿（android-app-builder Stage 2，规格驱动 v2）
+     单一事实源：下方 ui-spec 数据块的 JSON；交互由内联引擎解释。
+     改 UI 先改 JSON 再重跑 sync_engine.py；禁止手改引擎块。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 设计稿 — FaceLut</title>
+<style>
+  :root {
+    --c-primary: #F2A93B;
+    --c-on-primary: #261503;
+    --c-surface: #26262D;
+    --c-surface-2: #1E1E24;
+    --c-background: #151519;
+    --c-text: #F2EFE9;
+    --c-text-2: #A6A1A9;
+    --c-divider: #3A3A44;
+    --c-error: #E5534B;
+    --t-title-l: 600 20px/1.3 "Segoe UI", "Microsoft YaHei", sans-serif;
+    --t-title-m: 600 15px/1.35 "Segoe UI", "Microsoft YaHei", sans-serif;
+    --t-body: 400 13px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+    --t-caption: 400 11px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+    --s-page: 12px;
+    --s-gap: 8px;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2B2F36; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  #toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    padding: 10px 16px; background: #1D2127; color: #D7DAE0; font-size: 13px; }
+  #toolbar b { color: #fff; }
+  #toolbar button, #toolbar select { background: #3A404B; color: #D7DAE0;
+    border: 1px solid #4A5160; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  #toolbar button.on { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+  #spec-check { margin-left: auto; color: #9AA3AF; }
+  #stage { display: flex; justify-content: center; padding: 20px 0 32px; }
+  #frame { background: #000; border-radius: 28px; padding: 9px; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  #caption { text-align: center; color: #9AA3AF; font-size: 12px; padding: 10px 0 0; }
+  #screen { width: 360px; height: 800px; background: var(--c-background);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    border-radius: 20px; }
+  #statusbar { height: 24px; flex: none; background: transparent; color: var(--c-text);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 12px; font: 600 11px/1 "Segoe UI", sans-serif; position: relative; z-index: 5; }
+  #statusbar .icons { display: flex; gap: 4px; align-items: center; }
+  #cutout { position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%; background: #10131A; z-index: 6; }
+  #navbar { height: 24px; flex: none; display: flex; justify-content: center; align-items: center; }
+  #navbar::before { content: ""; width: 108px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); }
+  body.show-safe #statusbar, body.show-safe #navbar { background: repeating-linear-gradient(
+    45deg, rgba(255,0,90,.18) 0 8px, rgba(255,0,90,.08) 8px 16px); }
+  body.show-safe #cutout::after { content: ""; position: absolute; inset: -6px;
+    border: 1px dashed rgba(255,0,90,.8); border-radius: 50%; }
+
+  #content { flex: 1; min-height: 0; position: relative; }
+  .page { position: absolute; inset: 0; display: none; flex-direction: column;
+    background: var(--c-background); }
+  .page.active { display: flex; }
+  .appbar { flex: none; display: flex; align-items: center; gap: 10px;
+    padding: 8px var(--s-page); background: var(--c-surface-2); }
+  .appbar .back { width: 26px; height: 26px; border: none; background: none;
+    font-size: 20px; color: var(--c-text); cursor: pointer; }
+  .appbar h1 { font: var(--t-title-m); color: var(--c-text); }
+  .body-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s-page);
+    display: flex; flex-direction: column; gap: var(--s-gap); }
+  .card { background: var(--c-surface); border-radius: var(--radius); padding: 10px 12px; }
+  .card-title { font: var(--t-title-m); color: var(--c-text); display: flex; justify-content: space-between; align-items: center; }
+  .card-title b { font: var(--t-caption); color: var(--c-primary); }
+  .row { display: flex; gap: var(--s-gap); }
+  .row > * { flex: 1; min-width: 0; }
+  .row.p2-actions { gap: 6px; }
+  .dir-card { background: var(--c-surface); border: 1px solid var(--c-divider); border-radius: var(--radius);
+    padding: 10px; cursor: pointer; text-align: left; color: var(--c-text); }
+  .dir-card .lbl { font: var(--t-caption); color: var(--c-text-2); }
+  .dir-card .val { font: var(--t-body); color: var(--c-text); margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dir-card .cnt { font: var(--t-caption); color: var(--c-primary); margin-top: 2px; }
+  .dir-arrow { flex: none; align-self: center; color: var(--c-text-2); font: var(--t-title-m); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .photo-item { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer;
+    aspect-ratio: 4/3; border: 1px solid var(--c-divider); }
+  .photo-item .art { position: absolute; inset: 0; }
+  .photo-item .tag { position: absolute; left: 3px; bottom: 3px; font: var(--t-caption);
+    color: #fff; background: rgba(0,0,0,.5); padding: 1px 4px; border-radius: 4px; }
+  .photo-item .nm { position: absolute; left: 3px; top: 3px; font: var(--t-caption);
+    color: #fff; text-shadow: 0 1px 2px #000; }
+  .art { background: linear-gradient(150deg, #6B7C99 0%, #C99B7B 58%, #E9C79A 100%); }
+  .art::after { content: ""; position: absolute; left: 50%; top: 56%; width: 30%; height: 38%;
+    transform: translate(-50%,-50%); border-radius: 50% 50% 46% 46%;
+    background: radial-gradient(circle at 50% 35%, #F6D9BE, #B98A6A); }
+  .art::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 74% 22%, rgba(255,236,190,.55), transparent 45%); }
+  .art.noface::after { display: none; }
+  .art.dark { filter: brightness(.72) saturate(.8); }
+  .art.warm { filter: brightness(1.08) saturate(1.15) sepia(.15); }
+  .btn { border: none; border-radius: var(--radius); padding: 11px 16px;
+    font: var(--t-title-m); background: var(--c-primary); color: var(--c-on-primary);
+    cursor: pointer; white-space: nowrap; }
+  .btn:active { filter: brightness(.9); }
+  .btn.secondary { background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-divider); }
+  .btn.disabled { opacity: .45; }
+  .btn.sm { padding: 7px 10px; font: var(--t-caption); }
+  .chip { border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-divider); font: var(--t-caption); }
+  .chip.on { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary); }
+  .acts { display: flex; gap: 6px; }
+  .acts > * { flex: 1; min-width: 0; }
+  .hold-btn, .rotate-btn { min-height: 34px; border-radius: 9px; cursor: pointer; touch-action: none;
+    background: var(--c-surface); color: var(--c-primary); border: 1px solid var(--c-divider);
+    font: var(--t-caption); user-select: none; }
+  .hold-btn.hold { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary); }
+  .preview-wrap { position: relative; aspect-ratio: 1/1; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--c-divider); background: var(--c-surface-2); }
+  .page[data-page="P2"] .preview-wrap { aspect-ratio: auto; flex: 1 1 auto; min-height: 160px; touch-action: pan-y; }
+  .preview-wrap .art { position: absolute; inset: -12%; }
+  .preview-wrap .badge { position: absolute; right: 8px; top: 8px; font: var(--t-caption);
+    color: #fff; background: rgba(0,0,0,.5); padding: 2px 7px; border-radius: 5px; }
+  .preview-wrap .badge.rot { top: auto; bottom: 8px; }
+  .boost-row { display: flex; align-items: center; gap: 8px; }
+  .boost-row .lb { font: var(--t-body); color: var(--c-text); white-space: nowrap; }
+  .boost-row input[type=range] { flex: 1; accent-color: var(--c-primary); }
+  .boost-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px;
+    height: 12px; border-radius: 50%; background: var(--c-primary); border: none; }
+  .boost-row input[type=range]::-moz-range-thumb { width: 12px; height: 12px;
+    border-radius: 50%; background: var(--c-primary); border: none; }
+  .boost-row .num { width: 38px; text-align: right; font: var(--t-caption); color: var(--c-primary); }
+  .slider-row { display: flex; align-items: center; gap: 8px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--c-primary); }
+  .slider-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px;
+    height: 12px; border-radius: 50%; background: var(--c-primary); border: none; }
+  .slider-row input[type=range]::-moz-range-thumb { width: 12px; height: 12px;
+    border-radius: 50%; background: var(--c-primary); border: none; }
+  .slider-row .num { width: 38px; text-align: right; font: var(--t-caption); color: var(--c-primary); }
+  .param-chip-row { display: flex; gap: 4px; }
+  .param-chip-row .chip { flex: 1; padding: 7px 2px; text-align: center; }
+  .foot-nav { display: flex; gap: 8px; }
+  .foot-nav .btn { flex: 1; padding: 9px 0; font: var(--t-body); text-align: center; }
+  .curve-row { display: flex; gap: 6px; }
+  .curve-row .chip { flex: 1; }
+  .summary-line { display: flex; justify-content: space-between; font: var(--t-body);
+    color: var(--c-text); padding: 5px 0; border-bottom: 1px solid var(--c-divider); }
+  .summary-line:last-child { border-bottom: none; }
+  .summary-line span:first-child { color: var(--c-text-2); font: var(--t-caption); }
+  .progress { height: 6px; border-radius: 3px; background: var(--c-divider); overflow: hidden; }
+  .progress .fill { height: 100%; background: var(--c-primary); width: 0; transition: width .3s; }
+  .log { font: var(--t-caption); color: var(--c-text-2); padding: 3px 0; }
+  .log .t { color: var(--c-primary); }
+  .log .skip { color: #E0B464; }
+  .log .ok { color: #7BC09A; }
+  .thumb-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; }
+  .thumb { flex: none; width: 44px; height: 34px; border-radius: 5px; overflow: hidden;
+    border: 1px solid var(--c-divider); position: relative; }
+  .thumb .art { position: absolute; inset: 0; }
+  .thumb .mk { position: absolute; right: 1px; bottom: 1px; font: 9px/1 sans-serif; }
+  .done-banner { background: #2A2618; border: 1px solid #5C4A23; border-radius: var(--radius);
+    padding: 10px 12px; }
+  .done-banner .t { font: var(--t-title-m); color: var(--c-primary); }
+  .done-banner .d { font: var(--t-caption); color: var(--c-text-2); margin-top: 4px; }
+  .switch { width: 42px; height: 24px; border-radius: 12px; background: #55555F;
+    position: relative; cursor: pointer; flex: none; }
+  .switch.on { background: var(--c-primary); }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px;
+    height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch.on::after { left: 20px; }
+  .setting { display: flex; align-items: center; gap: 10px; padding: 9px 0;
+    border-bottom: 1px solid var(--c-divider); }
+  .setting:last-child { border-bottom: none; }
+  .setting .info { flex: 1; min-width: 0; }
+  .setting .info .t { font: var(--t-body); color: var(--c-text); }
+  .setting input[type=range] { width: 110px; accent-color: var(--c-primary); }
+  .setting input[type=text] { width: 90px; background: var(--c-surface-2); color: var(--c-text);
+    border: 1px solid var(--c-divider); border-radius: 6px; padding: 5px 7px; font: var(--t-caption); }
+  .setting .num { font: var(--t-caption); color: var(--c-primary); width: 32px; text-align: right; }
+  .seg { display: flex; gap: 2px; }
+  .seg .chip { padding: 4px 9px; }
+  .empty { text-align: center; padding: 40px 12px; color: var(--c-text-2); }
+  .empty .ic { font-size: 34px; color: var(--c-primary); }
+  .empty .t { font: var(--t-title-m); color: var(--c-text); margin-top: 8px; }
+  .foot-hint { flex: none; text-align: center; padding: 8px 0 6px; color: var(--c-primary);
+    font: var(--t-caption); background: var(--c-background); border-top: 1px solid var(--c-divider); }
+  .foot-actions { display: flex; gap: 10px; padding: 10px 12px; text-align: left; }
+  .foot-actions .btn { flex: 1; }
+  .sel-count { margin-left: auto; margin-right: 12px; font: var(--t-caption); color: var(--c-primary); }
+  .photo-item { position: relative; }
+  .photo-item .check { position: absolute; top: 4px; right: 6px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--c-primary); color: var(--c-on-primary);
+    display: flex; align-items: center; justify-content: center; font: 600 11px/1 sans-serif; }
+  .photo-item.picked { outline: 2px solid var(--c-primary); outline-offset: -2px; border-radius: 6px; }
+  #bottomtabs { flex: none; display: flex; background: var(--c-surface-2);
+    border-top: 1px solid var(--c-divider); }
+  #bottomtabs .tab { flex: 1; text-align: center; padding: 6px 0 8px; cursor: pointer;
+    font: var(--t-caption); color: var(--c-text-2); }
+  #bottomtabs .tab.active { color: var(--c-primary); font-weight: 600; }
+  #bottomtabs .tab .ico { display: block; font-size: 16px; margin-bottom: 1px; }
+  .aad-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.55);
+    display: flex; align-items: center; justify-content: center; z-index: 20; }
+  .aad-dialog { background: var(--c-surface); border-radius: 18px; padding: 18px;
+    width: 290px; display: flex; flex-direction: column; gap: 9px; }
+  .aad-dialog h3 { font: var(--t-title-m); color: var(--c-text); }
+  .aad-dialog p { font: var(--t-body); color: var(--c-text-2); }
+  .aad-dialog input { border: 1px solid var(--c-divider); border-radius: 8px; padding: 9px;
+    font: var(--t-body); outline: none; background: var(--c-surface-2); color: var(--c-text); }
+  .aad-dialog .opt { padding: 9px; border: 1px solid var(--c-divider); border-radius: 8px;
+    cursor: pointer; font: var(--t-body); color: var(--c-text); }
+  .aad-err { font: var(--t-caption); color: var(--c-error); min-height: 14px; }
+  .aad-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .aad-btn { border: none; background: none; color: var(--c-primary);
+    font: var(--t-title-m); padding: 8px 12px; cursor: pointer; border-radius: 8px; }
+  .aad-btn.primary { background: var(--c-primary); color: var(--c-on-primary); }
+  .aad-toast { position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%);
+    background: #3A3A44; color: #fff; padding: 9px 15px; border-radius: 8px;
+    font: var(--t-body); z-index: 30; }
+  body.check-spec [data-el] { outline: 1px dashed rgba(0,180,80,.55); outline-offset: 1px; }
+  body.bare #toolbar, body.bare #caption { display: none; }
+  body.bare { background: #fff; width: 360px; min-width: 360px; margin: 0; }
+  body.bare #stage { padding: 0; display: block; width: 360px; }
+  body.bare #frame { padding: 0; background: none; box-shadow: none; border-radius: 0; width: 360px; }
+  body.bare #screen { border-radius: 0; }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <b id="tb-title">FaceLut 设计稿</b>
+  <label>安全区 <button id="btn-safe">开关</button></label>
+  <button id="btn-spec">规格核对</button>
+  <label>缩放 <select id="zoom"><option>1</option><option>1.25</option><option>1.5</option></select></label>
+  <span id="spec-check"></span>
+</div>
+<div id="stage"><div id="frame">
+  <div id="screen">
+    <div id="cutout"></div>
+    <div id="statusbar"><span id="sb-time">9:41</span>
+      <span class="icons"><span>📶</span><span>🔋</span></span></div>
+    <div id="content">
+
+      <!-- ===== P1 图库 ===== -->
+      <section class="page" data-page="P1" data-el="page_P1">
+        <div class="appbar"><h1 data-el="gallery_title">图库</h1>
+          <span class="sel-count" data-show="selectMode" data-bind="selectCount"></span></div>
+        <div class="body-scroll">
+          <div class="done-banner" data-when="resumable" data-el="resume_banner">
+            <div class="t" data-el="resume_text">未完成批次 · 已完成 7 张</div>
+          </div>
+          <div class="card-title">照片 <b data-bind="photoCount"></b></div>
+          <div class="grid" data-list="photos" data-el="photo_grid">
+            <template>
+              <div class="photo-item {{selClass}}" data-el="photo_item">
+                <div class="art {{artClass}}"></div>
+                <div class="nm">{{name}}</div>
+                <span class="check" data-show="selected">✓</span>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div class="foot-hint foot-actions">
+          <button class="btn secondary sm" data-el="btn_import_photos">导入</button>
+          <button class="btn secondary sm" data-el="btn_delete_photos">删除</button>
+        </div>
+      </section>
+
+      <!-- ===== P2 编辑 ===== -->
+      <section class="page" data-page="P2" data-el="page_P2">
+        <div class="appbar"><button class="back" data-el="back_btn">‹</button>
+          <h1 data-el="edit_title" data-bind="editName"></h1>
+          <span class="sel-count" data-el="edit_index" data-bind="indexLabel">1/3</span></div>
+        <div class="body-scroll">
+          <div class="preview-wrap" data-el="preview_big">
+            <div class="art" data-attr="class:warm:!compare;class:dark:compare;class:noface:faceOff"></div>
+            <span class="badge" data-bind="compareLabel"></span>
+            <span class="badge rot" data-bind="rotateLabel"></span>
+          </div>
+          <div class="boost-row">
+            <span class="lb">提亮强度</span>
+            <input type="range" min="0" max="100" value="45" data-el="boost_slider">
+            <span class="num" data-bind="boost|unit:%"></span>
+          </div>
+          <div class="acts">
+            <button class="hold-btn" data-el="hold_face">人脸</button>
+            <button class="hold-btn" data-el="hold_original">原图</button>
+            <button class="rotate-btn" data-el="btn_rotate">旋转</button>
+          </div>
+          <div class="card-title">调色参数</div>
+          <div class="param-chip-row">
+            <button class="chip on" data-el="param_exposure" data-attr="class:on:sel_exposure">曝光</button>
+            <button class="chip" data-el="param_contrast" data-attr="class:on:sel_contrast">对比</button>
+            <button class="chip" data-el="param_saturation" data-attr="class:on:sel_saturation">饱和</button>
+            <button class="chip" data-el="param_temperature" data-attr="class:on:sel_temperature">色温</button>
+            <button class="chip" data-el="param_highlights" data-attr="class:on:sel_highlights">高光</button>
+            <button class="chip" data-el="param_shadows" data-attr="class:on:sel_shadows">阴影</button>
+          </div>
+          <div class="slider-row">
+            <input type="range" min="-100" max="100" value="0" data-el="param_slider">
+            <span class="num" data-bind="paramValue"></span>
+          </div>
+          <div class="card-title">曲线</div>
+          <div class="curve-row">
+            <button class="chip" data-el="curve_linear">线性</button>
+            <button class="chip" data-el="curve_s">S 曲线</button>
+            <button class="chip" data-el="curve_lift">提暗部</button>
+            <button class="chip" data-el="btn_restore">恢复</button>
+          </div>
+          <div class="foot-nav">
+            <button class="btn secondary" data-el="btn_back_gallery">上一步</button>
+            <button class="btn" data-el="btn_go_batch">下一步</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== P4 批量 ===== -->
+      <section class="page" data-page="P4" data-el="page_P4">
+        <div class="appbar"><button class="back" data-el="batch_back">‹</button>
+          <h1 data-el="batch_title">批量转换</h1></div>
+        <div class="body-scroll" data-view="view">
+          <div class="card" data-when="ready|stopped|done">
+            <div class="summary-line"><span>照片来源</span><span data-bind="srcDir"></span></div>
+            <div class="summary-line"><span>输出文件夹</span><span data-bind="outDir"></span></div>
+            <div class="summary-line"><span>曲线</span><span data-bind="curveName"></span></div>
+            <div class="summary-line"><span>人脸提亮</span><span data-bind="boost|unit:%"></span></div>
+            <div class="summary-line"><span>导出</span><span data-bind="suffixText"></span></div>
+            <button class="btn" data-el="btn_start">开始批量转换 →</button>
+          </div>
+          <div data-when="running|paused" data-el="batch_working">
+            <div class="preview-wrap" data-el="live_preview">
+              <div class="art warm"></div><span class="badge">效果</span>
+            </div>
+            <div class="card-title" style="margin-top:8px">进度 <b data-bind="progressText"></b></div>
+            <div class="progress"><div class="fill" data-el="progress_fill" data-attr="style.width:progressPct"></div></div>
+            <div class="card-title" style="margin-top:8px">状态日志</div>
+            <div class="card" data-list="logs" data-el="log_list">
+              <template><div class="log" data-el="log_item"><span class="t">{{tm}}</span> {{msg}}</div></template>
+            </div>
+            <div class="card-title">缩略图进度</div>
+            <div class="thumb-strip" data-list="photos" data-el="thumb_strip">
+              <template>
+                <div class="thumb" data-el="thumb_item"><div class="art {{artClass}}"></div>
+                  <span class="mk">{{mark}}</span></div>
+              </template>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn secondary sm" data-el="btn_pause" data-when="running">暂停</button>
+              <button class="btn secondary sm" data-el="btn_resume" data-when="paused">继续</button>
+              <button class="btn secondary sm" data-el="btn_stop">停止</button>
+            </div>
+          </div>
+          <div class="done-banner" data-when="done" data-el="done_banner">
+            <div class="t" data-el="done_title">批量转换完成</div>
+            <div class="d" data-bind="doneText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== P5 设置 ===== -->
+      <section class="page" data-page="P5" data-el="page_P5">
+        <div class="appbar"><h1 data-el="settings_title">设置</h1></div>
+        <div class="body-scroll">
+          <div class="card">
+            <div class="setting"><div class="info"><div class="t">输出后缀</div></div>
+              <input type="text" value="_edited" data-el="suffix_input"></div>
+            <div class="setting"><div class="info"><div class="t">保持原格式</div></div>
+              <div class="switch" role="switch" data-el="fmt_switch" data-attr="checked:keepFormat"></div></div>
+            <div class="setting"><div class="info"><div class="t">并发数</div></div>
+              <div class="seg"><button class="chip" data-el="conc_1">1</button><button class="chip" data-el="conc_2">2</button></div></div>
+            <div class="setting"><div class="info"><div class="t">预览长边</div></div><b style="font:var(--t-caption);color:var(--c-primary)">2048 px</b></div>
+            <div class="setting"><div class="info"><div class="t">诊断日志</div></div>
+              <div class="switch" role="switch" data-el="log_switch" data-attr="checked:fileLogging"></div></div>
+            <div class="setting"><div class="info"><div class="t">导出诊断日志</div></div>
+              <button class="btn secondary sm" data-el="btn_export_log">导出</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="bottomtabs">
+      <div class="tab" data-tab="P1" data-el="tab_gallery"><span class="ico">▦</span>图库</div>
+      <div class="tab" data-tab="P5" data-el="tab_settings"><span class="ico">⚙</span>设置</div>
+    </div>
+    <div id="navbar"></div>
+  </div>
+</div></div>
+<div id="caption">360 × 800 dp（@3x = 1080 × 2400 px）· 状态栏/手势条为系统区域（点"安全区"检查）</div>
+
+<script id="ui-spec" type="application/json">
+{
+  "meta": { "app_name": "FaceLut", "application_id": "com.facelut.studio",
+            "base_viewport": "360x800dp@3x", "spec_version": "R1.8.2" },
+  "tokens": {
+    "color": { "primary": "#F2A93B", "on_primary": "#261503", "surface": "#26262D",
+               "background": "#151519", "text_primary": "#F2EFE9", "text_secondary": "#A6A1A9",
+               "divider": "#3A3A44", "error": "#E5534B" },
+    "type": { "title_l": "600 20px", "title_m": "600 15px", "body": "400 13px", "caption": "400 11px" },
+    "space": { "page_pad": "12px", "item_gap": "8px", "radius": "12px" },
+    "control": { "slider_thumb": "circle_6dp",
+                 "preview_zoom": "pinch_1x_to_4x_pan_doubletap_reset",
+                 "preview_render": "draft_720_then_full_2048_cached_source_and_mask" }
+  },
+  "pages": [
+    { "id": "P1", "title": "图库", "start": true, "nav": "bottom_tabs", "frs": ["FR-001","FR-003","FR-011","FR-021","FR-025","FR-026","FR-027"] },
+    { "id": "P2", "title": "编辑标杆图", "nav": "push", "frs": ["FR-005","FR-006","FR-007","FR-008","FR-014","FR-018","FR-019","FR-020","FR-022","FR-023","FR-024","FR-028","FR-029","FR-031"] },
+    { "id": "P4", "title": "批量转换", "nav": "push", "frs": ["FR-008","FR-009","FR-010","FR-011","FR-012","FR-013","FR-027","FR-030"] },
+    { "id": "P5", "title": "设置", "nav": "bottom_tabs", "frs": ["FR-012","FR-015","FR-016"] }
+  ],
+  "elements": [    { "page":"P1", "id":"page_P1", "type":"page", "testTag":"com.facelut.studio:id/page_P1" },
+    { "page":"P1", "id":"gallery_title", "type":"text", "text":"图库", "testTag":"com.facelut.studio:id/gallery_title", "fr":"FR-001" },
+    { "page":"P1", "id":"resume_banner", "type":"text", "testTag":"com.facelut.studio:id/resume_banner", "fr":"FR-011" },
+    { "page":"P1", "id":"resume_text", "type":"text", "text":"未完成批次 · 已完成 7 张", "testTag":"com.facelut.studio:id/resume_text", "fr":"FR-011" },
+    { "page":"P1", "id":"btn_import_photos", "type":"button", "text":"导入", "testTag":"com.facelut.studio:id/btn_import_photos", "fr":"FR-001", "width":"50%" },
+    { "page":"P1", "id":"btn_delete_photos", "type":"button", "text":"删除", "testTag":"com.facelut.studio:id/btn_delete_photos", "fr":"FR-026", "width":"50%" },
+    { "page":"P1", "id":"sel_count", "type":"text", "text":"已选 0 张", "testTag":"com.facelut.studio:id/sel_count", "fr":"FR-025" },
+    { "page":"P1", "id":"photo_grid", "type":"list", "testTag":"com.facelut.studio:id/photo_grid", "fr":"FR-003" },
+    { "page":"P1", "id":"photo_item", "type":"list_item", "testTag":"com.facelut.studio:id/photo_item_{id}", "fr":"FR-003" },
+    { "page":"P2", "id":"page_P2", "type":"page", "testTag":"com.facelut.studio:id/page_P2" },
+    { "page":"P2", "id":"back_btn", "type":"button", "text":"返回", "testTag":"com.facelut.studio:id/back_btn", "fr":"FR-005" },
+    { "page":"P2", "id":"edit_title", "type":"text", "testTag":"com.facelut.studio:id/edit_title", "fr":"FR-003" },
+    { "page":"P2", "id":"edit_index", "type":"text", "testTag":"com.facelut.studio:id/edit_index", "fr":"FR-031" },
+    { "page":"P2", "id":"preview_big", "type":"image", "testTag":"com.facelut.studio:id/preview_big", "fr":"FR-022" },
+    { "page":"P2", "id":"boost_slider", "type":"slider", "testTag":"com.facelut.studio:id/boost_slider", "fr":"FR-007" },
+    { "page":"P2", "id":"hold_face", "type":"button", "text":"人脸", "testTag":"com.facelut.studio:id/hold_face", "fr":"FR-006" },
+    { "page":"P2", "id":"hold_original", "type":"button", "text":"原图", "testTag":"com.facelut.studio:id/hold_original", "fr":"FR-006" },
+    { "page":"P2", "id":"btn_rotate", "type":"button", "text":"旋转", "testTag":"com.facelut.studio:id/btn_rotate", "fr":"FR-019" },
+    { "page":"P2", "id":"param_exposure", "type":"button", "text":"曝光", "testTag":"com.facelut.studio:id/param_exposure", "fr":"FR-005", "width":"16.6%" },
+    { "page":"P2", "id":"param_contrast", "type":"button", "text":"对比", "testTag":"com.facelut.studio:id/param_contrast", "fr":"FR-005", "width":"16.6%" },
+    { "page":"P2", "id":"param_saturation", "type":"button", "text":"饱和", "testTag":"com.facelut.studio:id/param_saturation", "fr":"FR-005", "width":"16.6%" },
+    { "page":"P2", "id":"param_temperature", "type":"button", "text":"色温", "testTag":"com.facelut.studio:id/param_temperature", "fr":"FR-005", "width":"16.6%" },
+    { "page":"P2", "id":"param_highlights", "type":"button", "text":"高光", "testTag":"com.facelut.studio:id/param_highlights", "fr":"FR-005", "width":"16.6%" },
+    { "page":"P2", "id":"param_shadows", "type":"button", "text":"阴影", "testTag":"com.facelut.studio:id/param_shadows", "fr":"FR-005", "width":"16.6%" },
+    { "page":"P2", "id":"param_slider", "type":"slider", "testTag":"com.facelut.studio:id/param_slider", "fr":"FR-005" },
+    { "page":"P2", "id":"param_value", "type":"text", "testTag":"com.facelut.studio:id/param_value", "fr":"FR-005" },
+    { "page":"P2", "id":"curve_linear", "type":"button", "text":"线性", "testTag":"com.facelut.studio:id/curve_linear", "fr":"FR-005", "width":"25%" },
+    { "page":"P2", "id":"curve_s", "type":"button", "text":"S 曲线", "testTag":"com.facelut.studio:id/curve_s", "fr":"FR-005", "width":"25%" },
+    { "page":"P2", "id":"curve_lift", "type":"button", "text":"提暗部", "testTag":"com.facelut.studio:id/curve_lift", "fr":"FR-005", "width":"25%" },
+    { "page":"P2", "id":"btn_restore", "type":"button", "text":"恢复", "testTag":"com.facelut.studio:id/btn_restore", "fr":"FR-018", "width":"25%" },
+    { "page":"P2", "id":"btn_back_gallery", "type":"button", "text":"上一步", "testTag":"com.facelut.studio:id/btn_back_gallery", "fr":"FR-008", "width":"50%" },
+    { "page":"P2", "id":"btn_go_batch", "type":"button", "text":"下一步", "testTag":"com.facelut.studio:id/btn_go_batch", "fr":"FR-008", "width":"50%" },
+    { "page":"P4", "id":"page_P4", "type":"page", "testTag":"com.facelut.studio:id/page_P4" },
+    { "page":"P4", "id":"batch_back", "type":"button", "text":"返回", "testTag":"com.facelut.studio:id/batch_back", "fr":"FR-009" },
+    { "page":"P4", "id":"batch_title", "type":"text", "text":"批量转换", "testTag":"com.facelut.studio:id/batch_title", "fr":"FR-009" },
+    { "page":"P4", "id":"btn_start", "type":"button", "text":"开始批量转换 →", "testTag":"com.facelut.studio:id/btn_start", "fr":"FR-009" },
+    { "page":"P4", "id":"batch_working", "type":"text", "testTag":"com.facelut.studio:id/batch_working", "fr":"FR-009" },
+    { "page":"P4", "id":"live_preview", "type":"image", "testTag":"com.facelut.studio:id/live_preview", "fr":"FR-009" },
+    { "page":"P4", "id":"progress_fill", "type":"text", "testTag":"com.facelut.studio:id/progress_fill", "fr":"FR-009" },
+    { "page":"P4", "id":"log_list", "type":"list", "testTag":"com.facelut.studio:id/log_list", "fr":"FR-013" },
+    { "page":"P4", "id":"log_item", "type":"list_item", "testTag":"com.facelut.studio:id/log_item_{id}", "fr":"FR-013" },
+    { "page":"P4", "id":"thumb_strip", "type":"list", "testTag":"com.facelut.studio:id/thumb_strip", "fr":"FR-009" },
+    { "page":"P4", "id":"thumb_item", "type":"list_item", "testTag":"com.facelut.studio:id/thumb_item_{id}", "fr":"FR-009" },
+    { "page":"P4", "id":"btn_pause", "type":"button", "text":"暂停", "testTag":"com.facelut.studio:id/btn_pause", "fr":"FR-010" },
+    { "page":"P4", "id":"btn_resume", "type":"button", "text":"继续", "testTag":"com.facelut.studio:id/btn_resume", "fr":"FR-010" },
+    { "page":"P4", "id":"btn_stop", "type":"button", "text":"停止", "testTag":"com.facelut.studio:id/btn_stop", "fr":"FR-010" },
+    { "page":"P4", "id":"done_banner", "type":"text", "testTag":"com.facelut.studio:id/done_banner", "fr":"FR-009" },
+    { "page":"P4", "id":"done_title", "type":"text", "text":"批量转换完成", "testTag":"com.facelut.studio:id/done_title", "fr":"FR-009" },
+    { "page":"P5", "id":"page_P5", "type":"page", "testTag":"com.facelut.studio:id/page_P5" },
+    { "page":"P5", "id":"settings_title", "type":"text", "text":"设置", "testTag":"com.facelut.studio:id/settings_title", "fr":"FR-012" },
+    { "page":"P5", "id":"suffix_input", "type":"input", "testTag":"com.facelut.studio:id/suffix_input", "fr":"FR-012" },
+    { "page":"P5", "id":"fmt_switch", "type":"switch", "testTag":"com.facelut.studio:id/fmt_switch", "fr":"FR-012" },
+    { "page":"P5", "id":"conc_1", "type":"button", "text":"1", "testTag":"com.facelut.studio:id/conc_1", "fr":"FR-015" },
+    { "page":"P5", "id":"conc_2", "type":"button", "text":"2", "testTag":"com.facelut.studio:id/conc_2", "fr":"FR-015" },
+    { "page":"P5", "id":"log_switch", "type":"switch", "testTag":"com.facelut.studio:id/log_switch", "fr":"FR-016" },
+    { "page":"P5", "id":"btn_export_log", "type":"button", "text":"导出", "testTag":"com.facelut.studio:id/btn_export_log", "fr":"FR-016" },
+    { "page":"__tabs__", "id":"tab_gallery", "type":"tab", "text":"图库", "testTag":"com.facelut.studio:id/tab_gallery" },
+    { "page":"__tabs__", "id":"tab_settings", "type":"tab", "text":"设置", "testTag":"com.facelut.studio:id/tab_settings" }
+  ],
+  "states": {
+    "P1": { "vars": { "view":"ok", "resumable":false, "photoCount":"12",
+      "selectMode":false, "selectCount":"已选 0 张",
+      "photos": [
+        { "id":"p1", "name":"IMG_0001.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
+        { "id":"p2", "name":"IMG_0002.jpg", "faceTag":"人脸 2", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
+        { "id":"p3", "name":"IMG_0003.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
+        { "id":"p4", "name":"IMG_0004.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
+        { "id":"p5", "name":"IMG_0005.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
+        { "id":"p6", "name":"IMG_0006.jpg", "faceTag":"人脸 3", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
+        { "id":"p7", "name":"IMG_0007.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
+        { "id":"p8", "name":"IMG_0008.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
+        { "id":"p9", "name":"IMG_0009.jpg", "faceTag":"人脸 2", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
+        { "id":"p10", "name":"IMG_0010.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
+        { "id":"p11", "name":"IMG_0011.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
+        { "id":"p12", "name":"IMG_0012.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""}
+      ] } },
+    "P2": { "vars": { "view":"ok", "editName":"IMG_0001.jpg", "indexLabel":"1/3", "compare":false, "compareLabel":"效果",
+      "faceOff":false, "rotate":0, "rotateLabel":"",
+      "boost":45, "curveName":"S 曲线",
+      "paramName":"曝光", "paramValue":0,
+      "sel_exposure":true, "sel_contrast":false, "sel_saturation":false,
+      "sel_temperature":false, "sel_highlights":false, "sel_shadows":false,
+      "param_exposure":0, "param_contrast":0, "param_saturation":0,
+      "param_temperature":0, "param_highlights":0, "param_shadows":0 } },
+    "P4": { "vars": { "view":"ready", "srcDir":"相册导入", "outDir":"Pictures/FaceLut",
+      "curveName":"S 曲线", "boost":45,
+      "suffix":"_edited", "suffixText":"_edited · 保持原格式", "progress":0, "progressPct":"0%",
+      "progressText":"0 / 12", "doneText":"成功 12 / 12 张 · 跳提亮 4 张",
+      "logs": [], "photos": [
+        { "id":"p1", "hasFace":true, "mark":"✓","artClass":""}, { "id":"p2", "hasFace":true, "mark":"✓","artClass":""},
+        { "id":"p3", "hasFace":false, "mark":"—","artClass":"noface"}, { "id":"p4", "hasFace":true, "mark":"✓","artClass":""},
+        { "id":"p5", "hasFace":false, "mark":"—","artClass":"noface"}, { "id":"p6", "hasFace":true, "mark":"✓","artClass":""}
+      ] } },
+    "P5": { "vars": { "view":"ok", "suffix":"_edited", "keepFormat":true,
+      "concurrency":1, "fileLogging":false } }
+  },
+  "interactions": [
+    { "el":"btn_import_photos", "on":"click", "do":[{"custom":"openPhotoPicker"}] },
+    { "el":"btn_delete_photos", "on":"click", "do":[{"custom":"deleteSelected"}] },
+    { "el":"photo_item", "on":"longpress", "do":[{"custom":"enterSelect"}] },
+    { "el":"photo_item", "on":"click", "do":[{"custom":"toggleSelect"}] },
+    { "el":"resume_banner", "on":"click", "do":[{"navigate":"P4","params":{"view":"paused"}}] },
+    { "el":"back_btn", "on":"click", "do":[{"back":true}] },
+    { "el":"hold_face", "on":"pointerdown", "do":[{"custom":"holdFaceOn"}] },
+    { "el":"hold_face", "on":"pointerup", "do":[{"custom":"holdFaceOff"}] },
+    { "el":"hold_original", "on":"pointerdown", "do":[{"custom":"holdOriginalOn"}] },
+    { "el":"hold_original", "on":"pointerup", "do":[{"custom":"holdOriginalOff"}] },
+    { "el":"btn_rotate", "on":"click", "do":[{"custom":"rotatePreview"}] },
+    { "el":"param_exposure", "on":"click", "do":[{"set":{"sel_exposure":true,"sel_contrast":false,"sel_saturation":false,"sel_temperature":false,"sel_highlights":false,"sel_shadows":false,"paramName":"曝光","paramValue":"$param_exposure"}}] },
+    { "el":"param_contrast", "on":"click", "do":[{"set":{"sel_exposure":false,"sel_contrast":true,"sel_saturation":false,"sel_temperature":false,"sel_highlights":false,"sel_shadows":false,"paramName":"对比","paramValue":"$param_contrast"}}] },
+    { "el":"param_saturation", "on":"click", "do":[{"set":{"sel_exposure":false,"sel_contrast":false,"sel_saturation":true,"sel_temperature":false,"sel_highlights":false,"sel_shadows":false,"paramName":"饱和","paramValue":"$param_saturation"}}] },
+    { "el":"param_temperature", "on":"click", "do":[{"set":{"sel_exposure":false,"sel_contrast":false,"sel_saturation":false,"sel_temperature":true,"sel_highlights":false,"sel_shadows":false,"paramName":"色温","paramValue":"$param_temperature"}}] },
+    { "el":"param_highlights", "on":"click", "do":[{"set":{"sel_exposure":false,"sel_contrast":false,"sel_saturation":false,"sel_temperature":false,"sel_highlights":true,"sel_shadows":false,"paramName":"高光","paramValue":"$param_highlights"}}] },
+    { "el":"param_shadows", "on":"click", "do":[{"set":{"sel_exposure":false,"sel_contrast":false,"sel_saturation":false,"sel_temperature":false,"sel_highlights":false,"sel_shadows":true,"paramName":"阴影","paramValue":"$param_shadows"}}] },
+    { "el":"param_slider", "on":"input", "do":[{"custom":"paramSlide"}] },
+    { "el":"curve_linear", "on":"click", "do":[{"set":{"curveName":"线性"}}] },
+    { "el":"curve_s", "on":"click", "do":[{"set":{"curveName":"S 曲线"}}] },
+    { "el":"curve_lift", "on":"click", "do":[{"set":{"curveName":"提暗部"}}] },
+    { "el":"btn_restore", "on":"click", "do":[{"custom":"restoreOriginal"}] },
+    { "el":"btn_back_gallery", "on":"click", "do":[{"back":true}] },
+    { "el":"btn_go_batch", "on":"click", "do":[{"navigate":"P4","params":{"curveName":"$curveName","boost":"$boost"}}] },
+    { "el":"batch_back", "on":"click", "do":[{"back":true}] },
+    { "el":"btn_start", "on":"click", "do":[{"set":{"view":"running","progress":1,"progressPct":"8%","progressText":"1 / 12","logs":[{"id":"l1","tm":"00:01","msg":"IMG_0001.jpg 已导出"}]}},{"mock":"batchTick"}] },
+    { "el":"btn_pause", "on":"click", "do":[{"set":{"view":"paused"}}] },
+    { "el":"btn_resume", "on":"click", "do":[{"set":{"view":"running"}},{"mock":"batchTick"}] },
+    { "el":"btn_stop", "on":"click", "do":[{"set":{"view":"stopped"}}] },
+    { "el":"boost_slider", "on":"input", "do":[{"set":{"boost":"$value"}}] },
+    { "el":"suffix_input", "on":"input", "do":[{"set":{"suffix":"$value"}}] },
+    { "el":"fmt_switch", "on":"toggle", "do":[{"set":{"keepFormat":"$value"}}] },
+    { "el":"conc_1", "on":"click", "do":[{"set":{"concurrency":1}}] },
+    { "el":"conc_2", "on":"click", "do":[{"set":{"concurrency":2}}] },
+    { "el":"log_switch", "on":"toggle", "do":[{"set":{"fileLogging":"$value"}}] },
+    { "el":"btn_export_log", "on":"click", "do":[{"toast":"已导出诊断日志"}] },
+    { "el":"tab_gallery", "on":"click", "do":[{"navigate":"P1"}] },
+    { "el":"tab_settings", "on":"click", "do":[{"navigate":"P5"}] }
+  ],
+  "gestures": {
+    "P1.photo_grid": {
+      "reselect_slide": "选择模式下松手后再滑动也持续连选：横向主导的滑动被消费为连选（滑过即追加），纵向滑动放行页面滚动；连选命中按线段采样覆盖斜线快速滑动的全部路过格子；长按进入与按住不松连选保留",
+      "fr": "FR-025"
+    },
+    "P2.preview_big": {
+      "pinch": "两指按两点中心缩放 1–4×，缩放中心为两指中点",
+      "pan": "scale>1 时单指拖动平移，offset 限制在 (scale-1)*边长/2；scale=1 时放行页面上下滚动",
+      "swipe_switch": "未放大：横向拖动为并排衔接切换——当前照片跟手滑出、相邻照片草稿从边缘跟手滑入（拖动中两张都不旋转、保持原方向），松手位移 ≥ 预览宽 1/4 时滑出动画完成并切换上/下一张，不足则回弹；已放大：水平平移到边沿后继续同方向拖动转为切换手势；纵向始终放行；图库头尾停住不循环；切换换编辑目标（标题/计数/人脸徽标更新），配方与提亮不变，缩放/按住态复位",
+      "doubletap": "复位 scale=1、offset=0",
+      "scope": "仅观察态：与 rotation 一样只作用于预览 graphicsLayer，不进导出、不持久化；按住人脸/原图对比画面同步",
+      "fr": "FR-022, FR-031"
+    }
+  },
+  "mock": {
+    "batchTick": { "delay_ms": 1000, "then": [
+      { "set": { "view":"done", "progress":12, "progressPct":"100%", "progressText":"12 / 12",
+        "logs":[
+          {"id":"l1","tm":"00:01","msg":"IMG_0001.jpg 已导出"},
+          {"id":"l2","tm":"00:02","msg":"IMG_0003.jpg 无人脸 → 跳过提亮"},
+          {"id":"l3","tm":"00:03","msg":"IMG_0005.jpg 无人脸 → 跳过提亮"},
+          {"id":"l4","tm":"00:05","msg":"IMG_0012.jpg 已导出"}
+        ] } } ] }
+  },
+  "dialogs": {}
+}
+</script>
+
+<script id="ui-spec-engine">
+/* ui-spec-engine.js — android-app-builder 设计稿交互引擎 v1.0（规格驱动）
+ *
+ * 职责：只"解释" UI-SPEC，不允许原型做出规格里没有的行为——这是原型能被
+ * 一比一复刻到 App 的前提。生成设计稿时把本文件整段内联进 ui-design.html
+ * 的 <script id="ui-spec-engine">（保持单文件），不要手改引擎逻辑。
+ *
+ * UI-SPEC 需要的段：pages / elements（含 rules、{id} 占位 testTag）/ states
+ * （每页 vars，含 view）/ interactions / mock / dialogs。
+ * 绑定属性（5 个）：data-bind="var|fixed:1|unit:℃"  data-show="!loading"
+ *   data-when="empty"（按页面 var `view` 或最近 [data-view] 指定的 var）
+ *   data-list="items"（子 <template> 内允许 {{field}}）  data-attr="enabled:!loading;checked:on"
+ * 动作词汇（固定）：navigate / back / set / dialog / toast / validate / mock / custom
+ * 事件：click / toggle（.switch 或 role=switch 的点击，$value=新值）/ input（$value=文本）
+ * URL 参数：?page=P1&bare=1 单页截图；?run=1&el=X&on=click[&index=0][&pre_dialog=D]
+ *   [&input_<el>=v][&value=v] 预言机模式——执行后把可观测快照写进 pre#aad-snapshot
+ *   （注意：此处不要写成完整标签字面量，否则 dump-dom 提取正则会先命中注释）。
+ */
+(function () {
+  "use strict";
+  var specEl = document.getElementById("ui-spec");
+  if (!specEl) { console.error("[aad] ui-spec script missing"); return; }
+  var SPEC = JSON.parse(specEl.textContent);
+  var qs = new URLSearchParams(location.search);
+  var S = { page: null, history: [], dialog: null, toast: null, vars: {}, pending: 0, breadcrumbs: [] };
+
+  /* ---------- 状态 ---------- */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  (SPEC.pages || []).forEach(function (p) {
+    S.vars[p.id] = clone(((SPEC.states || {})[p.id] || {}).vars || {});
+    if (S.vars[p.id].errors === undefined) S.vars[p.id].errors = {};
+    if (S.vars[p.id].view === undefined) S.vars[p.id].view = "ok";
+  });
+  S.vars.__dialog = { errors: {} };
+  function pageVars() { return S.vars[S.page] || {}; }
+  function dialogVars() { return S.vars.__dialog; }
+  function getVar(path, ctx) {
+    if (ctx && path === "$value") return ctx.$value;
+    if (ctx && ctx.$item && path.indexOf("$item.") === 0) return ctx.$item[path.slice(6)];
+    var parts = path.split("."), cur = null;
+    if (S.dialog && parts[0] in dialogVars()) cur = dialogVars();
+    else cur = pageVars();
+    for (var i = 0; i < parts.length && cur != null; i++) cur = cur[parts[i]];
+    return cur;
+  }
+  function setPath(target, path, val) {
+    var parts = path.split("."), cur = target;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (cur[parts[i]] == null || typeof cur[parts[i]] !== "object") cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = val;
+  }
+  function resolve(v, ctx) {
+    return (typeof v === "string" && v.charAt(0) === "$") ? getVar(v, ctx) : v;
+  }
+  function elementById(id) {
+    return (SPEC.elements || []).filter(function (e) { return e.id === id; })[0] || null;
+  }
+  /* 约定 testTag：对话框根 dialog_<id>、动作按钮 dialog_<id>_<action>、校验错误 <input>_error */
+  function conv(id) { return ((SPEC.meta || {}).application_id || "app") + ":id/" + id; }
+  function startPage() {
+    var p = (SPEC.pages || []).filter(function (x) { return x.start; })[0] || (SPEC.pages || [])[0];
+    return p ? p.id : null;
+  }
+
+  /* ---------- 过滤器 ---------- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtDate(v, fmt) {
+    var d = new Date(v); if (isNaN(d.getTime())) return "";
+    return fmt.replace("yyyy", d.getFullYear()).replace("MM", pad(d.getMonth() + 1))
+      .replace("dd", pad(d.getDate())).replace("HH", pad(d.getHours()))
+      .replace("mm", pad(d.getMinutes())).replace("ss", pad(d.getSeconds()));
+  }
+  function applyFilters(val, filters) {
+    filters.forEach(function (f) {
+      var kv = f.split(":"), name = kv[0].trim(), arg = kv.slice(1).join(":").trim();
+      if (name === "fixed") val = (val == null || val === "") ? "" : Number(val).toFixed(parseInt(arg || "0", 10));
+      else if (name === "unit") val = (val == null ? "" : val) + arg;
+      else if (name === "date") val = fmtDate(val, arg || "HH:mm");
+    });
+    return val == null ? "" : String(val);
+  }
+  function evalBind(expr, ctx) {
+    var parts = expr.split("|");
+    return applyFilters(getVar(parts[0].trim(), ctx), parts.slice(1));
+  }
+  function truthy(expr, ctx) {
+    expr = expr.trim();
+    var neg = expr.charAt(0) === "!";
+    var v = getVar(neg ? expr.slice(1) : expr, ctx);
+    var t = !!v && !(Array.isArray(v) && v.length === 0);
+    return neg ? !t : t;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function inList(el) { var n = el.parentElement; while (n) { if (n.hasAttribute && n.hasAttribute("data-list")) return true; n = n.parentElement; } return false; }
+  function itemCtx(el) { var n = el.closest("[data-item-index]"); return n && n.__item ? { $item: n.__item } : null; }
+  function applyAttrs(el, ctx) {
+    el.dataset.attr.split(";").forEach(function (pair) {
+      var kv = pair.split(":"); if (kv.length < 2) return;
+      var key = kv[0].trim(), v = truthy(kv.slice(1).join(":"), ctx);
+      if (key === "enabled") { el.disabled = !v; el.classList.toggle("disabled", !v); }
+      else if (key === "checked") { el.classList.toggle("on", v); el.setAttribute("aria-checked", v ? "true" : "false"); if ("checked" in el) el.checked = v; }
+      else if (key === "class" && kv.length >= 3) el.classList.toggle(kv[1].trim(), truthy(kv.slice(2).join(":"), ctx));
+    });
+  }
+  function bindWithin(root, ctx, skipLists) {
+    /* 选择器需覆盖 root 自身：列表项根元素（.aitem/.vchip）也带 data-bind/data-attr */
+    function selAll(selector) {
+      var out = [].slice.call(root.querySelectorAll(selector));
+      if (root.matches && root.matches(selector)) out.unshift(root);
+      return out;
+    }
+    selAll("[data-bind]").forEach(function (el) { if (skipLists && inList(el)) return; el.textContent = evalBind(el.dataset.bind, itemCtx(el) || ctx); });
+    selAll("[data-show]").forEach(function (el) { if (skipLists && inList(el)) return; el.style.display = truthy(el.dataset.show, itemCtx(el) || ctx) ? "" : "none"; });
+    selAll("[data-when]").forEach(function (el) {
+      if (skipLists && inList(el)) return;
+      var holder = el.closest("[data-view]"), viewVar = holder ? holder.dataset.view : "view";
+      var cur = getVar(viewVar) || "ok";
+      el.style.display = el.dataset.when.split("|").indexOf(String(cur)) >= 0 ? "" : "none";
+    });
+    selAll("[data-attr]").forEach(function (el) { if (skipLists && inList(el)) return; applyAttrs(el, itemCtx(el) || ctx); });
+  }
+  function renderList(el) {
+    var items = getVar(el.dataset.list) || [];
+    var tpl = el.querySelector("template"); if (!tpl) return;
+    el.querySelectorAll("[data-item-index]").forEach(function (n) { n.remove(); });
+    items.forEach(function (item, i) {
+      var html = tpl.innerHTML.replace(/\{\{\s*([\w.]+)\s*\}\}/g, function (_, k) { var v = item[k]; return v == null ? "" : String(v); });
+      var wrap = document.createElement("div"); wrap.innerHTML = html.trim();
+      var node = wrap.firstElementChild; if (!node) return;
+      node.setAttribute("data-item-index", String(i));
+      node.__item = item;
+      var sp = node.getAttribute("data-el") ? elementById(node.getAttribute("data-el")) : null;
+      if (sp && sp.testTag) node.setAttribute("data-testtag", sp.testTag.replace("{id}", item.id));
+      bindWithin(node, { $item: item }, false);
+      el.appendChild(node);
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function renderDialog() {
+    var old = document.getElementById("aad-dialog"); if (old) old.remove();
+    if (!S.dialog) return;
+    var d = (SPEC.dialogs || {})[S.dialog]; if (!d) return;
+    var ov = document.createElement("div"); ov.id = "aad-dialog"; ov.className = "aad-overlay";
+    ov.setAttribute("data-dialog", S.dialog); ov.setAttribute("data-el", "dialog_" + S.dialog);
+    var box = document.createElement("div"); box.className = "aad-dialog";
+    box.innerHTML = "<h3>" + esc(d.title || "") + "</h3>" + (d.text ? "<p>" + esc(d.text) + "</p>" : "");
+    (d.inputs || []).forEach(function (id) {
+      var sp = elementById(id) || {};
+      var inp = document.createElement("input"); inp.setAttribute("data-el", id); inp.placeholder = sp.placeholder || ""; inp.value = dialogVars()[id] || "";
+      var err = document.createElement("div"); err.className = "aad-err"; err.setAttribute("data-el", id + "_error"); err.setAttribute("data-bind", "errors." + id);
+      box.appendChild(inp); box.appendChild(err);
+    });
+    var acts = document.createElement("div"); acts.className = "aad-actions";
+    (d.actions || []).forEach(function (a) {
+      var b = document.createElement("button"); b.className = "aad-btn" + (a.primary ? " primary" : "");
+      b.textContent = a.label; b.setAttribute("data-el", S.dialog + "_" + a.id); acts.appendChild(b);
+    });
+    box.appendChild(acts); ov.appendChild(box);
+    (document.getElementById("screen") || document.body).appendChild(ov);
+    bindWithin(box, null, false);
+  }
+  function renderToast() {
+    var old = document.getElementById("aad-toast"); if (old) old.remove();
+    if (!S.toast) return;
+    var t = document.createElement("div"); t.id = "aad-toast"; t.className = "aad-toast"; t.textContent = S.toast;
+    (document.getElementById("screen") || document.body).appendChild(t);
+  }
+  function render() {
+    document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("active", p.dataset.page === S.page); });
+    document.querySelectorAll("[data-tab]").forEach(function (t) { t.classList.toggle("active", t.dataset.tab === S.page); });
+    var root = document.querySelector('.page[data-page="' + S.page + '"]');
+    if (root) { root.querySelectorAll("[data-list]").forEach(renderList); bindWithin(root, null, true); }
+    var tabs = document.getElementById("bottomtabs"); if (tabs) bindWithin(tabs, null, false);
+    renderDialog(); renderToast();
+  }
+
+  /* ---------- 动作 ---------- */
+  function bc(line) {
+    S.breadcrumbs.push(line);
+    if (S.breadcrumbs.length > 100) S.breadcrumbs.shift();
+  }
+  function navigate(to, params, ctx) {
+    if (!S.vars[to]) { console.warn("[aad] navigate to unknown page " + to); return; }
+    if (S.page && S.page !== to) S.history.push(S.page);
+    if (S.page !== to) bc("page " + to);
+    Object.keys(params || {}).forEach(function (k) { setPath(S.vars[to], k, resolve(params[k], ctx)); });
+    S.page = to; S.dialog = null;
+  }
+  function back() { var prev = S.history.pop(); if (prev) { S.page = prev; bc("page " + prev); } S.dialog = null; }
+  function showToast(msg) { S.toast = msg; setTimeout(function () { if (S.toast === msg) { S.toast = null; render(); } }, 2000); }
+  function validate(ids) {
+    var ok = true, target = S.dialog ? dialogVars() : pageVars();
+    if (!target.errors) target.errors = {};
+    ids.forEach(function (id) {
+      var sp = elementById(id) || {}, rules = sp.rules || {};
+      var v = (S.dialog && id in dialogVars()) ? dialogVars()[id] : getVar(id);
+      var s = v == null ? "" : String(v), err = null;
+      if (rules.required && s.trim() === "") err = rules.msg || "必填";
+      else if (rules.pattern && s && !(new RegExp(rules.pattern)).test(s)) err = rules.msg || "格式不正确";
+      else if (rules.min != null && s !== "" && Number(s) < rules.min) err = rules.msg || ("不能小于 " + rules.min);
+      else if (rules.max != null && s !== "" && Number(s) > rules.max) err = rules.msg || ("不能大于 " + rules.max);
+      if (err) { target.errors[id] = err; ok = false; } else delete target.errors[id];
+    });
+    return ok;
+  }
+  function runActions(list, ctx) {
+    for (var i = 0; i < (list || []).length; i++) {
+      var a = list[i], k = Object.keys(a).filter(function (x) { return x !== "params"; })[0];
+      if (k === "navigate") navigate(a.navigate, a.params, ctx);
+      else if (k === "back") back();
+      else if (k === "set") { var pv = pageVars(); Object.keys(a.set).forEach(function (key) { setPath(pv, key, resolve(a.set[key], ctx)); }); }
+      else if (k === "dialog") { if (a.dialog) { S.dialog = a.dialog; S.vars.__dialog = { errors: {} }; } else S.dialog = null; }
+      else if (k === "toast") showToast(String(resolve(a.toast, ctx)));
+      else if (k === "validate") { if (!validate(a.validate)) { render(); return false; } }
+      else if (k === "mock") scheduleMock(a.mock, ctx);
+      else if (k === "custom") { var fn = (window.__aadCustom || {})[a.custom]; if (typeof fn === "function") fn(S, ctx); else console.warn("[aad] custom fn missing: " + a.custom); }
+      else console.warn("[aad] unknown action", a);
+    }
+    render();
+    return true;
+  }
+  function scheduleMock(name, ctx) {
+    var m = (SPEC.mock || {})[name]; if (!m) { console.warn("[aad] mock missing " + name); return; }
+    S.pending++;
+    setTimeout(function () { runActions(m.then || [], ctx); S.pending--; render(); }, m.delay_ms || 0);
+  }
+  function findActions(id, on) {
+    if (S.dialog) {
+      var d = (SPEC.dialogs || {})[S.dialog] || {};
+      var act = (d.actions || []).filter(function (x) { return S.dialog + "_" + x.id === id; })[0];
+      if (act && on === "click") return act.do || [];
+    }
+    var it = (SPEC.interactions || []).filter(function (x) { return x.el === id && (x.on || "click") === on; })[0];
+    return it ? (it.do || []) : null;
+  }
+  function fire(id, on, ctx) {
+    bc(id + " " + on);
+    var acts = findActions(id, on);
+    if (acts) runActions(acts, ctx); else render();
+  }
+
+  /* ---------- 事件 ---------- */
+  document.addEventListener("click", function (e) {
+    /* 委托沿 [data-el] 链向上找第一个有交互的元素：嵌套结构里内层元素（列表项的
+       文本/圆点等）往往自带 data-el 但没挂交互，若只在最近节点停止，点击就落空。 */
+    var node = e.target.closest("[data-el]");
+    while (node && node.tagName !== "INPUT") {
+      var ctx = itemCtx(node) || {};
+      var id = node.getAttribute("data-el");
+      var isSwitch = node.classList.contains("switch") || node.getAttribute("role") === "switch";
+      if (isSwitch) {
+        var cur = node.classList.contains("on");
+        ctx.$value = !cur;
+        node.classList.toggle("on", !cur);
+        fire(id, "toggle", ctx);
+        return;
+      }
+      if (findActions(id, "click")) {
+        fire(id, "click", ctx);
+        return;
+      }
+      node = node.parentElement ? node.parentElement.closest("[data-el]") : null;
+    }
+    render();
+  });
+  document.addEventListener("input", function (e) {
+    var el = e.target.closest("[data-el]"); if (!el) return;
+    var id = el.getAttribute("data-el");
+    (S.dialog ? dialogVars() : pageVars())[id] = el.value;
+    fire(id, "input", { $value: el.value });
+  });
+
+  /* ---------- 快照（可观测行为） ---------- */
+  function visible(el) {
+    if (!el) return false;
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      if (n.style && n.style.display === "none") return false;
+      if (n.classList && n.classList.contains("page") && !n.classList.contains("active")) return false;
+    }
+    return true;
+  }
+  function elSnap(el, tag) {
+    var o = { visible: visible(el), testTag: tag || null };
+    if (el) {
+      o.text = (el.textContent || "").trim();
+      o.dynamic = el.hasAttribute("data-bind") || el.querySelector("[data-bind]") != null;
+      if (el.classList.contains("switch") || el.getAttribute("role") === "switch") o.checked = el.classList.contains("on");
+      if (el.hasAttribute("data-list")) o.count = el.querySelectorAll("[data-item-index]").length;
+    }
+    return o;
+  }
+  function snapshot() {
+    var out = { page: S.page, dialog: S.dialog, toast: S.toast, breadcrumbs: S.breadcrumbs.slice(-50), elements: {}, vars: clone(pageVars()) };
+    (SPEC.elements || []).forEach(function (sp) {
+      var inScope = sp.page === S.page || sp.page === "__tabs__" || (sp.dialog && sp.dialog === S.dialog);
+      if (!inScope) return;
+      if (sp.testTag && sp.testTag.indexOf("{id}") >= 0) {
+        document.querySelectorAll('[data-el="' + sp.id + '"][data-item-index]').forEach(function (n) {
+          out.elements[sp.id + "_" + n.__item.id] = elSnap(n, sp.testTag.replace("{id}", n.__item.id));
+        });
+        return;
+      }
+      out.elements[sp.id] = elSnap(document.querySelector('[data-el="' + sp.id + '"]'), sp.testTag || null);
+    });
+    if (S.dialog) {
+      var d = (SPEC.dialogs || {})[S.dialog] || {};
+      out.dialog_testTag = conv("dialog_" + S.dialog);
+      (d.actions || []).forEach(function (a) {
+        var id = S.dialog + "_" + a.id;
+        out.elements[id] = elSnap(document.querySelector('[data-el="' + id + '"]'), conv("dialog_" + id));
+      });
+      (d.inputs || []).forEach(function (id) {
+        var errId = id + "_error";
+        out.elements[errId] = elSnap(document.querySelector('[data-el="' + errId + '"]'), conv(errId));
+        out.elements[errId].dynamic = true;
+      });
+    }
+    return out;
+  }
+
+  /* ---------- tokens / 变体 ---------- */
+  var TOKEN_MAP = { "color.primary": "--c-primary", "color.on_primary": "--c-on-primary", "color.surface": "--c-surface",
+    "color.background": "--c-background", "color.text_primary": "--c-text", "color.text_secondary": "--c-text-2",
+    "color.divider": "--c-divider", "color.error": "--c-error", "space.page_pad": "--s-page", "space.item_gap": "--s-gap", "space.radius": "--radius" };
+  function applyVariant(v) {
+    var t = clone(SPEC.tokens || {}), ov = ((SPEC.variants || {})[v]) || {};
+    Object.keys(ov).forEach(function (k) { setPath(t, k, ov[k]); });
+    Object.keys(TOKEN_MAP).forEach(function (k) {
+      var parts = k.split("."), cur = t;
+      for (var i = 0; i < parts.length && cur; i++) cur = cur[parts[i]];
+      if (typeof cur === "string") document.documentElement.style.setProperty(TOKEN_MAP[k], cur);
+    });
+    document.body.setAttribute("data-variant", v);
+  }
+
+  /* ---------- 启动 ---------- */
+  if (qs.get("bare") === "1") document.body.classList.add("bare");
+  applyVariant(qs.get("variant") || "A");
+  S.page = qs.get("page") || startPage();
+  render();
+  /* 预言机：按 el/on/index 触发一个交互（与设备执行器同语义） */
+  function triggerEl(el, on, index, value) {
+    var nodes = document.querySelectorAll('[data-el="' + el + '"]'), node = nodes[0];
+    if (nodes.length > 1 || (node && node.hasAttribute("data-item-index"))) node = nodes[index] || node;
+    var ctx = (node && node.__item) ? { $item: node.__item } : {};
+    if (on === "toggle") { var cur = node ? node.classList.contains("on") : false; ctx.$value = !cur; if (node) node.classList.toggle("on", !cur); }
+    if (on === "input") { ctx.$value = value || ""; (S.dialog ? dialogVars() : pageVars())[el] = ctx.$value; }
+    fire(el, on, ctx);
+  }
+  if (qs.get("run") === "1") {
+    /* 1) 回放前置路径：path=el:on:index,el:on:index（与 run_interaction_tcs.py 同序列） */
+    (qs.get("path") || "").split(",").filter(Boolean).forEach(function (step) {
+      var p = step.split(":"); triggerEl(p[0], p[1] || "click", parseInt(p[2] || "0", 10));
+    });
+    /* 2) 兼容旧参数：pre_dialog 直接打开对话框（找不到 opener 时强制打开） */
+    var preDialog = qs.get("pre_dialog");
+    if (preDialog && S.dialog !== preDialog) {
+      var opener = (SPEC.interactions || []).filter(function (x) { return (x.do || []).some(function (a) { return a.dialog === preDialog; }); })[0];
+      if (opener) triggerEl(opener.el, opener.on || "click", opener.index || 0); else { S.dialog = preDialog; S.vars.__dialog = { errors: {} }; render(); }
+    }
+    /* 3) 预填输入：input_<el>=value */
+    qs.forEach(function (v, k) { if (k.indexOf("input_") === 0) (S.dialog ? dialogVars() : pageVars())[k.slice(6)] = v; });
+    render();
+    /* 4) 触发目标交互 */
+    var el = qs.get("el");
+    if (el) triggerEl(el, qs.get("on") || "click", parseInt(qs.get("index") || "0", 10), qs.get("value"));
+    /* 5) 等 mock 全部落地后写快照 */
+    var iv = setInterval(function () {
+      if (S.pending > 0) return;
+      clearInterval(iv);
+      var pre = document.createElement("pre"); pre.id = "aad-snapshot";
+      pre.textContent = JSON.stringify(snapshot()); document.body.appendChild(pre);
+    }, 30);
+  }
+  window.__aad = { state: S, spec: SPEC, snapshot: snapshot, render: render, run: runActions, applyVariant: applyVariant, fire: fire, trigger: triggerEl };
+})();
+</script>
+
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("bare") !== "1") {
+    var ids = {}; (window.__aad.spec.elements || []).forEach(function (x) { ids[x.id] = 1; });
+    var htmlEls = [].slice.call(document.querySelectorAll("[data-el]")).filter(function (x) {
+      return !x.closest("#aad-dialog") && !x.hasAttribute("data-item-index");
+    });
+    var missing = htmlEls.filter(function (x) { return !ids[x.dataset.el]; });
+    document.getElementById("spec-check").textContent =
+      "UI-SPEC 覆盖 " + (htmlEls.length - missing.length) + "/" + htmlEls.length +
+      (missing.length ? "（未登记: " + missing.map(function (x) { return x.dataset.el; }).join(", ") + "）" : "");
+    document.getElementById("btn-spec").onclick = function () { document.body.classList.toggle("check-spec"); };
+    document.getElementById("btn-safe").onclick = function () { document.body.classList.toggle("show-safe"); };
+    document.getElementById("zoom").onchange = function () {
+      document.getElementById("frame").style.transform = "scale(" + this.value + ")"; };
+  }
+  function tick() { var d = new Date();
+    document.getElementById("sb-time").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+  tick(); setInterval(tick, 10000);
+
+  /* ===== 规格内 custom 动作实现（交互仍由引擎 runActions 调度） ===== */
+  window.__aadCustom = {
+    holdOriginalOn: function (S) {
+      S.vars.P2.compare = true; S.vars.P2.compareLabel = "原图";
+      var b = document.querySelector('[data-el="hold_original"]'); if (b) b.classList.add("hold");
+    },
+    holdOriginalOff: function (S) {
+      S.vars.P2.compare = false; S.vars.P2.compareLabel = "效果";
+      var b = document.querySelector('[data-el="hold_original"]'); if (b) b.classList.remove("hold");
+    },
+    holdFaceOn: function (S) {
+      S.vars.P2.faceOff = true; S.vars.P2.compareLabel = "无人脸提亮";
+      var b = document.querySelector('[data-el="hold_face"]'); if (b) b.classList.add("hold");
+    },
+    holdFaceOff: function (S) {
+      S.vars.P2.faceOff = false; S.vars.P2.compareLabel = "效果";
+      var b = document.querySelector('[data-el="hold_face"]'); if (b) b.classList.remove("hold");
+    },
+    rotatePreview: function (S) {
+      S.vars.P2.rotate = (S.vars.P2.rotate + 90) % 360;
+      S.vars.P2.rotateLabel = S.vars.P2.rotate ? ("↻ " + S.vars.P2.rotate + "°") : "";
+    },
+    restoreOriginal: function (S) {
+      S.vars.P2.compare = false; S.vars.P2.compareLabel = "效果";
+      S.vars.P2.curveName = "线性";
+      ["param_exposure","param_contrast","param_saturation","param_temperature",
+       "param_highlights","param_shadows"].forEach(function (k) { S.vars.P2[k] = 0; });
+      S.vars.P2.paramValue = 0;
+      var input = document.querySelector('[data-el="param_slider"]'); if (input) input.value = 0;
+    },
+    paramSlide: function (S, ctx) {
+      var map = { "曝光":"param_exposure", "对比":"param_contrast", "饱和":"param_saturation",
+                  "色温":"param_temperature", "高光":"param_highlights", "阴影":"param_shadows" };
+      var key = map[S.vars.P2.paramName] || "param_exposure";
+      var v = parseInt(ctx && ctx.$value != null ? ctx.$value : 0, 10);
+      S.vars.P2[key] = v; S.vars.P2.paramValue = v;
+    },
+    openPhotoPicker: function () {
+      console.info("[aad] open system Photo Picker (multi-select)");
+    },
+    enterSelect: function (S) {
+      S.vars.P1.selectMode = true;
+    },
+    toggleSelect: function (S, el) {
+      if (!S.vars.P1.selectMode) return;
+      var item = el.__item; if (!item) return;
+      item.selected = !item.selected;
+      item.selClass = item.selected ? "picked" : "";
+      var n = S.vars.P1.photos.filter(function (p) { return p.selected; }).length;
+      S.vars.P1.selectCount = "已选 " + n + " 张";
+    },
+    deleteSelected: function (S) {
+      var keep = S.vars.P1.photos.filter(function (p) { return !p.selected; });
+      S.vars.P1.photos = keep;
+      S.vars.P1.photoCount = String(keep.length);
+      S.vars.P1.selectCount = "已选 0 张";
+    }
+  };
+  /* pointer 事件 → 引擎 fire（不改引擎块，只做事件适配；断言仍走 UI-SPEC interactions） */
+  var hold = document.querySelector('[data-el="hold_original"]');
+  if (hold) {
+    ["pointerdown","touchstart"].forEach(function (ev) {
+      hold.addEventListener(ev, function (e) { e.preventDefault(); window.__aad.fire("hold_original","pointerdown",{}); });
+    });
+    ["pointerup","pointercancel","pointerleave","touchend","touchcancel"].forEach(function (ev) {
+      hold.addEventListener(ev, function () { window.__aad.fire("hold_original","pointerup",{}); });
+    });
+    window.addEventListener("blur", function () { window.__aad.fire("hold_original","pointerup",{}); });
+  }
+  /* R1.7: 图库长按进入选择模式（500ms），滑动经过连续追加选中 */
+  (function () {
+    var timer = null, target = null, lastHit = null;
+    document.querySelectorAll('#content [data-page="P1"] [data-el="photo_item"]').forEach(function (el) {
+      el.addEventListener("pointerdown", function (e) {
+        target = el; lastHit = el;
+        timer = setTimeout(function () {
+          window.__aad.fire("photo_item", "longpress", { el: el });
+          el.classList.add("picked");
+        }, 500);
+      });
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (!timer || !target) return;
+      var hit = document.elementFromPoint(e.clientX, e.clientY);
+      var item = hit && hit.closest ? hit.closest('[data-el="photo_item"]') : null;
+      if (item && item !== lastHit) {
+        lastHit = item;
+        window.__aad.fire("photo_item", "click", { el: item });
+      }
+    });
+    ["pointerup","pointercancel"].forEach(function (ev) {
+      document.addEventListener(ev, function () {
+        if (timer) { clearTimeout(timer); timer = null; }
+        target = null;
+      });
+    });
+  })();
+  /* R1.8: 底栏只在 P1/P5 显示（P2/P4 为无底栏 push 页） */
+  (function () {
+    var tabs = document.getElementById("bottomtabs");
+    if (!tabs || !window.__aad) return;
+    var orig = window.__aad.render;
+    window.__aad.render = function () {
+      orig();
+      var s = window.__aad.state;
+      tabs.style.display = (s.page === "P1" || s.page === "P5") ? "" : "none";
+    };
+    window.__aad.render();
+  })();
+  /* R1.8 FR-031: 预览区左右拖动切换照片（1/4 宽度阈值，跟手位移，头尾停住） */
+  (function () {
+    var wrap = document.querySelector('[data-el="preview_big"]');
+    var art = wrap ? wrap.querySelector(".art") : null;
+    if (!wrap || !art) return;
+    var startX = 0, dx = 0, dragging = false;
+    function switchPhoto(dir) {
+      var S = window.__aad.state;
+      var list = (S.vars.P1.photos || []).map(function (p) { return p.name; });
+      var cur = list.indexOf(S.vars.P2.editName); if (cur < 0) cur = 0;
+      var next = cur + dir;
+      if (next < 0 || next >= list.length) return false; /* 到头停住 */
+      S.vars.P2.editName = list[next];
+      S.vars.P2.compare = false; S.vars.P2.compareLabel = "效果";
+      S.vars.P2.faceOff = false;
+      ["hold_face","hold_original"].forEach(function (id) {
+        var b = document.querySelector('[data-el="' + id + '"]'); if (b) b.classList.remove("hold");
+      });
+      window.__aad.fire("preview_big", "swipe_switch", {});
+      return true;
+    }
+    wrap.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startX = e.clientX; dx = 0; dragging = true;
+      art.style.transition = "none";
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      dx = e.clientX - startX;
+      art.style.transform = "translateX(" + dx + "px)";
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      var w = wrap.getBoundingClientRect().width || 336;
+      if (Math.abs(dx) >= w / 4) switchPhoto(dx < 0 ? 1 : -1);
+      art.style.transition = "transform .18s ease";
+      art.style.transform = "translateX(0)";
+      dx = 0;
+    }
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+  })();
+})();
+</script>
+</body>
+</html>

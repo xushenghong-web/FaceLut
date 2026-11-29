@@ -1,0 +1,148 @@
+{
+ "device": "test\\shots\\page_P3.png",
+ "design": "test\\compare\\P3_design.png",
+ "device_size": [
+  1080,
+  2400
+ ],
+ "design_size": [
+  1080,
+  2400
+ ],
+ "bars": {
+  "device_status_px": 136,
+  "device_nav_px": 126,
+  "design_status_px": 72,
+  "design_nav_px": 72,
+  "source": "dumpsys InsetsSource（status=136px nav=126px）"
+ },
+ "compare_area": {
+  "width": 1080,
+  "height": 2256
+ },
+ "ssim_global": 0.8971,
+ "threshold": 0.85,
+ "cell_threshold": 0.6,
+ "grid": "12x6",
+ "low_cells": [
+  {
+   "cell": "r0c0",
+   "ssim": 0.5619,
+   "bbox_design_px": [
+    0,
+    0,
+    180,
+    188
+   ],
+   "bbox_dp": [
+    0,
+    0,
+    60,
+    63
+   ]
+  },
+  {
+   "cell": "r1c0",
+   "ssim": 0.4897,
+   "bbox_design_px": [
+    0,
+    188,
+    180,
+    376
+   ],
+   "bbox_dp": [
+    0,
+    63,
+    60,
+    125
+   ]
+  },
+  {
+   "cell": "r1c1",
+   "ssim": 0.4746,
+   "bbox_design_px": [
+    180,
+    188,
+    360,
+    376
+   ],
+   "bbox_dp": [
+    60,
+    63,
+    120,
+    125
+   ]
+  },
+  {
+   "cell": "r2c0",
+   "ssim": 0.5267,
+   "bbox_design_px": [
+    0,
+    376,
+    180,
+    564
+   ],
+   "bbox_dp": [
+    0,
+    125,
+    60,
+    188
+   ]
+  },
+  {
+   "cell": "r2c1",
+   "ssim": 0.4977,
+   "bbox_design_px": [
+    180,
+    376,
+    360,
+    564
+   ],
+   "bbox_dp": [
+    60,
+    125,
+    120,
+    188
+   ]
+  },
+  {
+   "cell": "r2c2",
+   "ssim": 0.5448,
+   "bbox_design_px": [
+    360,
+    376,
+    540,
+    564
+   ],
+   "bbox_dp": [
+    120,
+    125,
+    180,
+    188
+   ]
+  },
+  {
+   "cell": "r2c3",
+   "ssim": 0.5508,
+   "bbox_design_px": [
+    540,
+    376,
+    720,
+    564
+   ],
+   "bbox_dp": [
+    180,
+    125,
+    240,
+    188
+   ]
+  }
+ ],
+ "verdict": "review",
+ "note": "verdict 是像素级线索；最终判定须由模型按 UI-SPEC 元素清单做语义核对",
+ "outputs": {
+  "heatmap": "test\\compare\\P3\\diff_heatmap.png",
+  "side_by_side": "test\\compare\\P3\\side_by_side.png",
+  "json": "test\\compare\\P3\\compare.json"
+ }
+}

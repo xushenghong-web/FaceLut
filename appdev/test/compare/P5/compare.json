@@ -1,0 +1,68 @@
+{
+ "device": "test\\shots\\page_P5.png",
+ "design": "test\\compare\\P5_design.png",
+ "device_size": [
+  1080,
+  2400
+ ],
+ "design_size": [
+  1080,
+  2400
+ ],
+ "bars": {
+  "device_status_px": 136,
+  "device_nav_px": 126,
+  "design_status_px": 72,
+  "design_nav_px": 72,
+  "source": "dumpsys InsetsSource（status=136px nav=126px）"
+ },
+ "compare_area": {
+  "width": 1080,
+  "height": 2256
+ },
+ "ssim_global": 0.8694,
+ "threshold": 0.85,
+ "cell_threshold": 0.6,
+ "grid": "12x6",
+ "low_cells": [
+  {
+   "cell": "r1c0",
+   "ssim": 0.5204,
+   "bbox_design_px": [
+    0,
+    188,
+    180,
+    376
+   ],
+   "bbox_dp": [
+    0,
+    63,
+    60,
+    125
+   ]
+  },
+  {
+   "cell": "r1c1",
+   "ssim": 0.5296,
+   "bbox_design_px": [
+    180,
+    188,
+    360,
+    376
+   ],
+   "bbox_dp": [
+    60,
+    63,
+    120,
+    125
+   ]
+  }
+ ],
+ "verdict": "review",
+ "note": "verdict 是像素级线索；最终判定须由模型按 UI-SPEC 元素清单做语义核对",
+ "outputs": {
+  "heatmap": "test\\compare\\P5\\diff_heatmap.png",
+  "side_by_side": "test\\compare\\P5\\side_by_side.png",
+  "json": "test\\compare\\P5\\compare.json"
+ }
+}

@@ -1,0 +1,94 @@
+11-28 08:26:49.040  7089  7089 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:26:49.051  7089  7089 I AndroidRuntime: Using default boot image
+11-28 08:26:49.051  7089  7089 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:26:49.196  7089  7089 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:26:50.352  7089  7089 D AndroidRuntime: Shutting down VM
+11-28 08:26:52.781  7109  7109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:26:52.788  7109  7109 I AndroidRuntime: Using default boot image
+11-28 08:26:52.788  7109  7109 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:26:52.908  7109  7109 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:26:53.960  7109  7109 D AndroidRuntime: Shutting down VM
+11-28 08:26:56.328  7129  7129 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:26:56.334  7129  7129 I AndroidRuntime: Using default boot image
+11-28 08:26:56.335  7129  7129 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:26:56.444  7129  7129 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:26:57.478  7129  7129 D AndroidRuntime: Shutting down VM
+11-28 08:26:59.863  7149  7149 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:26:59.867  7149  7149 I AndroidRuntime: Using default boot image
+11-28 08:26:59.867  7149  7149 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:26:59.991  7149  7149 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:01.026  7149  7149 D AndroidRuntime: Shutting down VM
+11-28 08:27:03.120   596  2584 I ActivityManager: Force stopping com.facelut.studio appid=10149 user=0: from pid 7185
+11-28 08:27:03.122   596  2584 I ActivityManager: Killing 6996:com.facelut.studio/u0a149 (adj 0): stop com.facelut.studio due to from pid 7185
+11-28 08:27:03.125   596  2584 W ActivityTaskManager: Force removing ActivityRecord{8d3e9f u0 com.facelut.studio/.MainActivity t40 f}}: app died, no saved state
+11-28 08:27:03.126   832   903 V WindowManagerShell: Transition requested (#64): android.os.BinderProxy@52e0559 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=40 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.facelut.studio/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} numActivities=0 lastActiveTime=939611 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@60f951e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 64 }
+11-28 08:27:03.137   596  2584 I AppsFilter: interaction: PackageSetting{9f9d6c com.xsh.mistakes/10148} -> PackageSetting{f52f0a7 com.facelut.studio/10149} BLOCKED
+11-28 08:27:03.141   971   971 D CarrierSvcBindHelper: onHandleForceStop: [com.facelut.studio]
+11-28 08:27:03.147   596   622 W ActivityTaskManager: Unable to send transaction to client proc com.facelut.studio: no app thread
+11-28 08:27:03.153   596   622 W ActivityTaskManager: Unable to send transaction to client proc com.facelut.studio: no app thread
+11-28 08:27:03.157   596   938 I ImeTracker: com.facelut.studio:89052ebb: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+11-28 08:27:03.157   596  2939 V ActivityManager: Got obituary of 6996:com.facelut.studio
+11-28 08:27:03.157   596   938 I ImeTracker: com.facelut.studio:89052ebb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-28 08:27:03.162   596  1077 I WindowManager: WIN DEATH: Window{873c010 u0 com.facelut.studio/com.facelut.studio.MainActivity}
+11-28 08:27:03.162   596  1077 W InputManager-JNI: Input channel object '873c010 com.facelut.studio/com.facelut.studio.MainActivity (client)' was disposed without first being removed with the input manager!
+11-28 08:27:03.163   596   776 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10149 package com.facelut.studio isStopped true
+11-28 08:27:03.165   596  1077 I WindowManager: WIN DEATH: Window{2a9c881 u0 com.facelut.studio/com.facelut.studio.MainActivity}
+11-28 08:27:03.166   596  1077 W InputManager-JNI: Input channel object '2a9c881 com.facelut.studio/com.facelut.studio.MainActivity (client)' was disposed without first being removed with the input manager!
+11-28 08:27:03.175   596   622 W ActivityTaskManager: Unable to send transaction to client proc com.facelut.studio: no app thread
+11-28 08:27:03.246   596   618 V WindowManager: Sent Transition (#64) createdAt=11-28 08:27:03.125 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=40 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.facelut.studio/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} numActivities=0 lastActiveTime=939611 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3c90d8f Task{3324bec #40 type=standard A=10149:com.facelut.studio}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 64 }
+11-28 08:27:03.247   596   618 V WindowManager:         {WCT{RemoteToken{3c90d8f Task{3324bec #40 type=standard A=10149:com.facelut.studio}}} m=CLOSE f=NONE leash=Surface(name=Task=40)/@0x2d65269 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+11-28 08:27:03.261   596   928 W WindowManager: Exception thrown during dispatchAppVisibility Window{2a9c881 u0 com.facelut.studio/com.facelut.studio.MainActivity EXITING}
+11-28 08:27:04.074   596   928 V SplashScreenExceptionList: SplashScreen checking exception for package com.facelut.studio (target sdk:35) -> false
+11-28 08:27:04.078   596   928 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facelut.studio/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-28 08:27:04.080   832   903 V WindowManagerShell: Transition requested (#65): android.os.BinderProxy@afd38ef TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=41 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.facelut.studio/.MainActivity } baseActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} topActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} origActivity=null realActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} numActivities=1 lastActiveTime=964078 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d043ffc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{f363685 com.facelut.studio.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 65 }
+11-28 08:27:04.095   596  1077 I AppsFilter: interaction: PackageSetting{9f9d6c com.xsh.mistakes/10148} -> PackageSetting{a596777 com.facelut.studio/10149} BLOCKED
+11-28 08:27:04.100  1064  1064 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=41, baseIntent=Intent { flg=0x10000000 cmp=com.facelut.studio/.MainActivity }
+11-28 08:27:04.107   596   776 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10149 package com.facelut.studio isStopped false
+11-28 08:27:04.107   596  1077 D CoreBackPreview: Window{5669011 u0 Splash Screen com.facelut.studio}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2131c4d, mPriority=0, mIsAnimationCallback=false}
+11-28 08:27:04.125   596   631 I ActivityManager: Start proc 7196:com.facelut.studio/u0a149 for next-top-activity {com.facelut.studio/com.facelut.studio.MainActivity}
+11-28 08:27:04.154   596   618 V WindowManager: Sent Transition (#65) createdAt=11-28 08:27:04.071 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=41 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.facelut.studio/.MainActivity } baseActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} topActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} origActivity=null realActivity=ComponentInfo{com.facelut.studio/com.facelut.studio.MainActivity} numActivities=1 lastActiveTime=964078 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e7fce6f Task{356134c #41 type=standard A=10149:com.facelut.studio}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{62ae77c com.facelut.studio.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 65 }
+11-28 08:27:04.155   596   618 V WindowManager:         {WCT{RemoteToken{e7fce6f Task{356134c #41 type=standard A=10149:com.facelut.studio}}} m=OPEN f=NONE leash=Surface(name=Task=41)/@0x4823049 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+11-28 08:27:04.307  7199  7199 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:27:04.311  7199  7199 I AndroidRuntime: Using default boot image
+11-28 08:27:04.311  7199  7199 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:27:04.314  7196  7196 W ziparchive: Unable to open '/data/app/~~0MFyq49bj2AgAp7_v6Dikw==/com.facelut.studio-Ly8C92W9A9Yhtp3WI7V1vg==/base.dm': No such file or directory
+11-28 08:27:04.314  7196  7196 W ziparchive: Unable to open '/data/app/~~0MFyq49bj2AgAp7_v6Dikw==/com.facelut.studio-Ly8C92W9A9Yhtp3WI7V1vg==/base.dm': No such file or directory
+11-28 08:27:04.406  7199  7199 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:04.644  7196  7196 D nativeloader: Configuring clns-7 for other apk /data/app/~~0MFyq49bj2AgAp7_v6Dikw==/com.facelut.studio-Ly8C92W9A9Yhtp3WI7V1vg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~0MFyq49bj2AgAp7_v6Dikw==/com.facelut.studio-Ly8C92W9A9Yhtp3WI7V1vg==/lib/x86_64:/data/app/~~0MFyq49bj2AgAp7_v6Dikw==/com.facelut.studio-Ly8C92W9A9Yhtp3WI7V1vg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.facelut.studio
+11-28 08:27:05.156   596  4979 D CoreBackPreview: Window{d9e26d6 u0 com.facelut.studio/com.facelut.studio.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@20d9cb0, mPriority=0, mIsAnimationCallback=false}
+11-28 08:27:05.893   596   618 W ziparchive: Unable to open '/data/app/~~0MFyq49bj2AgAp7_v6Dikw==/com.facelut.studio-Ly8C92W9A9Yhtp3WI7V1vg==/base.dm': No such file or directory
+11-28 08:27:05.894   596   618 I ActivityTaskManager: Displayed com.facelut.studio/.MainActivity for user 0: +1s824ms
+11-28 08:27:05.921   596  4979 D CoreBackPreview: Window{5669011 u0 Splash Screen com.facelut.studio EXITING}: Setting back callback null
+11-28 08:27:05.923   596  1081 W InputManager-JNI: Input channel object '5669011 Splash Screen com.facelut.studio (client)' was disposed without first being removed with the input manager!
+11-28 08:27:06.013   596   712 I ImeTracker: com.facelut.studio:8ab79d7a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-28 08:27:06.013   596   712 I ImeTracker: com.facelut.studio:8ab79d7a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-28 08:27:06.119  7199  7199 D AndroidRuntime: Shutting down VM
+11-28 08:27:07.587   596  4979 D CoreBackPreview: Window{d61022f u0 com.facelut.studio/com.facelut.studio.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a9c3541, mPriority=0, mIsAnimationCallback=false}
+11-28 08:27:07.814   596   712 I ImeTracker: com.facelut.studio:3eb66dfc: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-28 08:27:07.814   596   712 I ImeTracker: com.facelut.studio:3eb66dfc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-28 08:27:08.246  7251  7251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:27:08.249  7251  7251 I AndroidRuntime: Using default boot image
+11-28 08:27:08.250  7251  7251 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:27:08.365  7251  7251 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:09.465  7251  7251 D AndroidRuntime: Shutting down VM
+11-28 08:27:10.714  7196  7271 D ProfileInstaller: Installing profile for com.facelut.studio
+11-28 08:27:11.830  7272  7272 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:27:11.836  7272  7272 I AndroidRuntime: Using default boot image
+11-28 08:27:11.837  7272  7272 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:27:11.943  7272  7272 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:12.983  7272  7272 D AndroidRuntime: Shutting down VM
+11-28 08:27:15.394  7292  7292 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:27:15.398  7292  7292 I AndroidRuntime: Using default boot image
+11-28 08:27:15.398  7292  7292 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:27:15.498  7292  7292 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:16.533  7292  7292 D AndroidRuntime: Shutting down VM
+11-28 08:27:18.903  7312  7312 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:27:18.907  7312  7312 I AndroidRuntime: Using default boot image
+11-28 08:27:18.907  7312  7312 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:27:19.002  7312  7312 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:20.050  7312  7312 D AndroidRuntime: Shutting down VM
+11-28 08:27:22.377  7332  7332 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-28 08:27:22.381  7332  7332 I AndroidRuntime: Using default boot image
+11-28 08:27:22.381  7332  7332 I AndroidRuntime: Leaving lock profiling enabled
+11-28 08:27:22.478  7332  7332 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-28 08:27:23.512  7332  7332 D AndroidRuntime: Shutting down VM

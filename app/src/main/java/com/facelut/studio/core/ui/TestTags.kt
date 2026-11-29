@@ -1,0 +1,80 @@
+// Kotlin guideline compliant (android-kotlin-standard)
+package com.facelut.studio.core.ui
+
+/** testTag 集中登记，与 UI-SPEC elements[].testTag 逐字一致（R1.8）。 */
+object TestTags {
+    private const val PREFIX = "com.facelut.studio:id/"
+
+    const val PAGE_GALLERY = "${PREFIX}page_P1"
+    const val PAGE_EDIT = "${PREFIX}page_P2"
+    const val PAGE_BATCH = "${PREFIX}page_P4"
+    const val PAGE_SETTINGS = "${PREFIX}page_P5"
+
+    const val GALLERY_TITLE = "${PREFIX}gallery_title"
+    const val RESUME_BANNER = "${PREFIX}resume_banner"
+    const val RESUME_TEXT = "${PREFIX}resume_text"
+    const val BTN_IMPORT_PHOTOS = "${PREFIX}btn_import_photos"
+    const val BTN_DELETE_PHOTOS = "${PREFIX}btn_delete_photos"
+    const val SEL_COUNT = "${PREFIX}sel_count"
+    const val PHOTO_GRID = "${PREFIX}photo_grid"
+
+    const val BACK_BTN = "${PREFIX}back_btn"
+    const val EDIT_TITLE = "${PREFIX}edit_title"
+    const val EDIT_INDEX = "${PREFIX}edit_index"
+    const val PREVIEW_BIG = "${PREFIX}preview_big"
+    const val BOOST_SLIDER = "${PREFIX}boost_slider"
+    const val HOLD_FACE = "${PREFIX}hold_face"
+    const val HOLD_ORIGINAL = "${PREFIX}hold_original"
+    const val BTN_ROTATE = "${PREFIX}btn_rotate"
+    const val PARAM_EXPOSURE = "${PREFIX}param_exposure"
+    const val PARAM_CONTRAST = "${PREFIX}param_contrast"
+    const val PARAM_SATURATION = "${PREFIX}param_saturation"
+    const val PARAM_TEMPERATURE = "${PREFIX}param_temperature"
+    const val PARAM_HIGHLIGHTS = "${PREFIX}param_highlights"
+    const val PARAM_SHADOWS = "${PREFIX}param_shadows"
+    const val PARAM_SLIDER = "${PREFIX}param_slider"
+    const val PARAM_VALUE = "${PREFIX}param_value"
+    const val CURVE_LINEAR = "${PREFIX}curve_linear"
+    const val CURVE_S = "${PREFIX}curve_s"
+    const val CURVE_LIFT = "${PREFIX}curve_lift"
+    const val BTN_RESTORE = "${PREFIX}btn_restore"
+    const val BTN_BACK_GALLERY = "${PREFIX}btn_back_gallery"
+    const val BTN_GO_BATCH = "${PREFIX}btn_go_batch"
+
+    const val BATCH_BACK = "${PREFIX}batch_back"
+    const val BATCH_TITLE = "${PREFIX}batch_title"
+    const val BTN_START = "${PREFIX}btn_start"
+    const val BATCH_WORKING = "${PREFIX}batch_working"
+    const val LIVE_PREVIEW = "${PREFIX}live_preview"
+    const val PROGRESS_FILL = "${PREFIX}progress_fill"
+    const val LOG_LIST = "${PREFIX}log_list"
+    const val THUMB_STRIP = "${PREFIX}thumb_strip"
+    const val BTN_PAUSE = "${PREFIX}btn_pause"
+    const val BTN_RESUME = "${PREFIX}btn_resume"
+    const val BTN_STOP = "${PREFIX}btn_stop"
+    const val DONE_BANNER = "${PREFIX}done_banner"
+    const val DONE_TITLE = "${PREFIX}done_title"
+
+    const val SETTINGS_TITLE = "${PREFIX}settings_title"
+    const val SUFFIX_INPUT = "${PREFIX}suffix_input"
+    const val FMT_SWITCH = "${PREFIX}fmt_switch"
+    const val LOG_SWITCH = "${PREFIX}log_switch"
+    const val BTN_EXPORT_LOG = "${PREFIX}btn_export_log"
+    const val BTN_PICK_OUT_DIR = "${PREFIX}btn_pick_out_dir"
+    const val conc1 = "${PREFIX}conc_1"
+    const val conc2 = "${PREFIX}conc_2"
+
+    const val SUFFIX_INPUT_ERROR = "${PREFIX}suffix_input_error"
+
+    const val DIALOG_PICK_DIR = "${PREFIX}dialog_pickDir"
+    const val DIALOG_DELETE_PHOTOS = "${PREFIX}dialog_deletePhotos"
+
+    const val TAB_GALLERY = "${PREFIX}tab_gallery"
+    const val TAB_SETTINGS = "${PREFIX}tab_settings"
+
+    fun photoItem(id: String) = "${PREFIX}photo_item_$id"
+    fun logItem(id: String) = "${PREFIX}log_item_$id"
+    fun thumbItem(id: String) = "${PREFIX}thumb_item_$id"
+    fun dialogRoot(id: String) = "${PREFIX}dialog_$id"
+    fun dialogAction(dialog: String, action: String) = "${PREFIX}dialog_${dialog}_$action"
+}
