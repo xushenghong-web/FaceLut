@@ -495,3 +495,29 @@ SSIM 低于 0.85 的原因（P1/P2）：设计稿状态栏 mock 高 72px，真�
   - 输出 3.4-5.1MB 与 CPU 路径体积一致，内容/方向/人脸提亮目视正确（shots/x7u-gpu-out2.jpg）；
   - 无 "GPU export failed" 回落；温控不再是瓶颈（CPU 只做解码/检测/压缩）。
 - 已装机交付用户测试。质量门全绿（assembleDebug/detekt 0/lint 0/单测 13/13）。
+
+### 16.14 R1.8.9 批量导出文件名丢失原图名（ColorOS Photo Picker，已修复验证，2026-11-30）
+
+**用户反馈**：手机 `DCIM/P图测试` 文件夹里，批量转换输出 `53789_editekjkd.jpg`…`53810_editekjkd.jpg`，与原图 `DSC_7980.JPG`…`DSC_8264.JPG` 完全对不上。
+
+**取证（真机 PHY110 / ColorOS，逐层定位）**：
+1. 输出目录实列：22 张 `DSC_*.JPG` 原图 vs 22 张 `<数字ID>_editekjkd.jpg`，一一对应但名字被换成数字。
+2. DataStore `imported_photos` 实读：URI 为 `content://media/picker/0/com.coloros.gallery3d.photopicker/media/53789`，存-name 为 `53794.jpg`。
+3. MediaStore 反查：`_id=53789` → `_display_name=DSC_8060.JPG`、`_data=/storage/emulated/0/DCIM/P图测试/DSC_8060.JPG`。
+4. 枚举 picker URI 全部 9 列：`_display_name=53789.jpg`、`_data=/sdcard/.transforms/synthetic/picker/.../53789.jpg` —— **所有列都被 ColorOS 替换成数字 ID，无真名**。
+5. `ImagePipeline.outputName()` 本身正确，错在导入时 `displayNameFor()` 取了 picker 给的假名并持久化。
+
+**根因**：ColorOS Photo Picker provider 用媒体 ID 冒充 display name；真名只在 MediaStore 常规 URI，读取需要 `READ_MEDIA_IMAGES` 权限（app manifest 已声明但运行时未授予）。
+
+**修复**（用户选定「申请相册权限」方案，改 3 个文件）：
+- `MainActivity.kt`：导入前请求媒体权限（API33+ READ_MEDIA_IMAGES / 以下 READ_EXTERNAL_STORAGE），拒绝也照常打开 picker，不阻断导入。
+- `DocumentTreeDataSource.kt`：数字 ID 名时用 URI 尾段 mediaId 查 MediaStore 常规 URI 反查真名，无权限时降级。
+- `FaceLutRepository.kt`：applyPersisted 里 `repairedPhotos()` 把历史持久化的数字 ID 名自动迁移成真名。
+
+**真机验证（已通过）**：
+- 权限弹窗正常；授权后日志 `resolved picker id 53789 -> DSC_8060.JPG`。
+- 导入后图库显示 `DSC_8060.JPG`。
+- 批量转换输出 **`DSC_8060_edited.jpg`**（原图 `DSC_8060.JPG` 未动），符合 FR-012「原文件名 + `_edited` + 原扩展名」。
+- 恢复用户原有 23 张图库数据后，启动时 23 条 `repaired legacy name <数字ID>.jpg -> DSC_*.JPG` 全部迁移成功，图库 UI 全显 DSC 真名。
+- 质量门全绿：assembleDebug / detekt 0 / lintDebug 0 / JVM 单测 13/13（75 tasks）。device_guard arm→restore 完成。
+- 已授权相册权限并保留；设备设置已恢复原值。

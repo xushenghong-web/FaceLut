@@ -6,8 +6,10 @@
 // Kotlin guideline compliant (android-kotlin-standard)
 package com.facelut.studio
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -52,6 +54,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.facelut.studio.core.di.FaceLutApplication
@@ -165,6 +168,18 @@ private fun FaceLutApp(mock: Boolean, modifier: Modifier = Modifier) {
         if (uris.isNotEmpty()) container.repository.importPhotos(uris)
     }
 
+    // R1.8.9: OEM pickers (e.g. ColorOS) mask DISPLAY_NAME with a numeric media
+    // id. MediaStore read permission lets us resolve the real file name. Denial
+    // still opens the picker so importing never breaks.
+    val mediaPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        L.i(TAG, "media permission granted=$granted")
+        photoPicker.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+        )
+    }
+
     /** FR-027: entering the edit page always goes through the output dir gate. */
     fun openPhoto(photoId: String, placeholder: android.graphics.Bitmap?) {
         pendingPlaceholder = placeholder
@@ -183,9 +198,20 @@ private fun FaceLutApp(mock: Boolean, modifier: Modifier = Modifier) {
 
     fun importPhotos() {
         L.breadcrumb("pick_photos")
-        photoPicker.launch(
-            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-        )
+        val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Manifest.permission.READ_MEDIA_IMAGES
+        } else {
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        val granted = ContextCompat.checkSelfPermission(context, permission) ==
+            PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            photoPicker.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+            )
+        } else {
+            mediaPermissionLauncher.launch(permission)
+        }
     }
 
     BackHandler(enabled = pageStack.size > 1 && !showPickDir) {

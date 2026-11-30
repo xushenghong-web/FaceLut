@@ -113,7 +113,14 @@ class FaceLutRepository(
             scope.launch(io) { preferences.save(persisted) }
             L.i(TAG, "finished batch checkpoint reset for a fresh run")
         }
-        val photos = restored.importedPhotos.map { it.toPhoto() }
+        // R1.8.9: OEM pickers once stored numeric media ids as file names. Repair
+        // those legacy entries on load so batch exports use the real file name.
+        val repaired = repairedPhotos(restored.importedPhotos)
+        if (repaired != restored.importedPhotos) {
+            persisted = persisted.copy(importedPhotos = repaired)
+            scope.launch(io) { preferences.save(persisted) }
+        }
+        val photos = repaired.map { it.toPhoto() }
         _state.update { current ->
             current.copy(
                 settings = restored.settings,
@@ -595,6 +602,22 @@ class FaceLutRepository(
         id = uri, name = name, uri = uri,
         mime = mime, artClass = "", rotation = rotation,
     )
+
+    /**
+     * R1.8.9: legacy imports may hold a bare numeric media id as the display
+     * name (ColorOS picker bug). Re-resolve those through the source uri.
+     */
+    private fun repairedPhotos(photos: List<ImportedPhoto>): List<ImportedPhoto> = photos.map { photo ->
+        val stem = photo.name.substringBeforeLast('.', photo.name)
+        if (stem.isEmpty() || !stem.all(Char::isDigit)) return@map photo
+        val realName = dataSource.displayNameFor(parseUri(photo.uri))
+        if (realName == photo.name) {
+            photo
+        } else {
+            L.i(TAG, "repaired legacy name ${photo.name} -> $realName")
+            photo.copy(name = realName)
+        }
+    }
 
     private fun saveRecipe() {
         val recipe = _state.value.recipe

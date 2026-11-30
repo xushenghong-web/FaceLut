@@ -7,7 +7,9 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.util.Size
+import com.facelut.studio.core.log.L
 import java.io.OutputStream
 
 /** 系统文件管理器选中的目录里的一张图片。 */
@@ -67,14 +69,56 @@ class DocumentTreeDataSource(private val context: Context) {
         return resolver.loadThumbnail(uri, Size(THUMBNAIL_SIZE, THUMBNAIL_SIZE), null)
     }
 
-    /** FR-001: display name of a Photo Picker document uri (for import dedup). */
-    fun displayNameFor(uri: Uri): String = resolver.query(
-        uri,
-        arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
-        null, null, null,
-    )?.use { cursor ->
-        if (cursor.moveToFirst()) cursor.getString(0) else null
-    }.orEmpty().ifBlank { uri.lastPathSegment.orEmpty().ifBlank { uri.toString() } }
+    /**
+     * FR-001: display name of a Photo Picker document uri (for import dedup).
+     * Some OEM pickers (e.g. ColorOS) report a numeric media id such as
+     * "53789.jpg" instead of the real file name. When that happens, resolve the
+     * real name through MediaStore using the id the picker uri exposes.
+     */
+    fun displayNameFor(uri: Uri): String {
+        val queried = resolver.query(
+            uri,
+            arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+            null, null, null,
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }.orEmpty().ifBlank { uri.lastPathSegment.orEmpty().ifBlank { uri.toString() } }
+
+        val stem = queried.substringBeforeLast(DOT, queried)
+        val isPickerId = stem.isNotEmpty() && stem.all(Char::isDigit)
+        return if (isPickerId) resolvePickerRealName(uri) ?: queried else queried
+    }
+
+    /**
+     * ColorOS masks every column of the picker uri (including _data) with a
+     * synthetic numeric name, so the only reliable source of the real file
+     * name is the public MediaStore row keyed by the media id in the uri.
+     */
+    private fun resolvePickerRealName(uri: Uri): String? {
+        val lastSegment = uri.lastPathSegment.orEmpty()
+        val mediaId = lastSegment.toLongOrNull()
+            ?: lastSegment.substringAfterLast(':', "").toLongOrNull()
+        return if (mediaId == null) null else resolveMediaStoreName(mediaId)
+    }
+
+    /** Looks up the real display name of a media id via the public MediaStore uri. */
+    private fun resolveMediaStoreName(mediaId: Long): String? {
+        val mediaUri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+            .buildUpon().appendPath(mediaId.toString()).build()
+        val name = resolver.query(
+            mediaUri,
+            arrayOf(MediaStore.Images.Media.DISPLAY_NAME),
+            null, null, null,
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+        if (name.isNullOrBlank()) {
+            L.w(TAG, "mediaStore name lookup failed for id=$mediaId")
+            return null
+        }
+        L.i(TAG, "resolved picker id $mediaId -> $name")
+        return name
+    }
 
     /** FR-001: best-effort mime type of a Photo Picker document uri. */
     fun mimeTypeFor(uri: Uri): String = resolver.getType(uri).orEmpty()
@@ -97,6 +141,8 @@ class DocumentTreeDataSource(private val context: Context) {
     fun existingNames(treeUri: Uri): Set<String> = listImages(treeUri).map { it.name }.toSet()
 
     companion object {
+        private const val TAG = "DocumentTreeDataSource"
+        private const val DOT = '.'
         private const val IMAGE_MIME_PREFIX = "image/"
         private const val THUMBNAIL_SIZE = 256
         private const val WRITE_MODE = "w"
