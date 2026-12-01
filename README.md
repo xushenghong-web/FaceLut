@@ -39,9 +39,9 @@ keytool -genkeypair -v -keystore app/release.jks -alias facelut-release \
   -dname "CN=FaceLut, OU=Development, O=FaceLut, L=Unknown, ST=Unknown, C=CN"
 ```
 
-然后复制 `keystore.properties.example` 为 `keystore.properties` 并填入密码。没有该文件时 release 仍可构建，但产物为未签名 APK，无法直接安装。
+然后复制 `keystore.properties.example` 为 `keystore.properties` 并填入密码。配置后 debug 与 release 共用同一签名，可互相覆盖安装；没有该文件时 fork 仍可构建（debug 使用默认调试签名，release 为未签名 APK）。
 
-> 覆盖安装必须使用相同签名，请自行备份 keystore 与密码。
+> 请自行备份 keystore 与密码；更换密钥后需先卸载旧版才能安装。
 
 ## 目录结构
 

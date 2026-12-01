@@ -51,6 +51,13 @@ android {
     }
 
     buildTypes {
+        getByName("debug") {
+            // With a local keystore, share the release signature so debug builds can
+            // overwrite release builds in place; forks keep the default debug key.
+            if (keystoreProperties.getProperty("storePassword") != null) {
+                signingConfig = signingConfigs.findByName("release")
+            }
+        }
         getByName("release") {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = false
