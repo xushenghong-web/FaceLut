@@ -1,6 +1,7 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -18,6 +19,14 @@ val gitShortHash: String = runCatching {
 }.getOrDefault("nogit")
 val buildDate: String = SimpleDateFormat("yyyyMMdd").format(Date())
 
+// Local-only signing config; forks without keystore.properties can still build debug.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
 android {
     namespace = "com.facelut.studio"
     compileSdk = 35
@@ -28,6 +37,24 @@ android {
         targetSdk = 35
         versionName = appVersionName
         versionCode = appVersionCode
+    }
+
+    signingConfigs {
+        if (keystoreProperties.getProperty("storePassword") != null) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.findByName("release")
+            isMinifyEnabled = false
+        }
     }
 
     buildFeatures { compose = true }
