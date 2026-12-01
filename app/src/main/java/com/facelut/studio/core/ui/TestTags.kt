@@ -17,6 +17,7 @@ object TestTags {
     const val BTN_DELETE_PHOTOS = "${PREFIX}btn_delete_photos"
     const val SEL_COUNT = "${PREFIX}sel_count"
     const val PHOTO_GRID = "${PREFIX}photo_grid"
+    const val GALLERY_SCROLLBAR = "${PREFIX}gallery_scrollbar"
 
     const val BACK_BTN = "${PREFIX}back_btn"
     const val EDIT_TITLE = "${PREFIX}edit_title"

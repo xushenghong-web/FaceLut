@@ -498,12 +498,12 @@ SSIM 低于 0.85 的原因（P1/P2）：设计稿状态栏 mock 高 72px，真�
 
 ### 16.14 R1.8.9 批量导出文件名丢失原图名（ColorOS Photo Picker，已修复验证，2026-11-30）
 
-**用户反馈**：手机 `DCIM/P图测试` 文件夹里，批量转换输出 `53789_editekjkd.jpg`…`53810_editekjkd.jpg`，与原图 `DSC_7980.JPG`…`DSC_8264.JPG` 完全对不上。
+**用户反馈**：手机 `DCIM/<测试相册>` 文件夹里，批量转换输出 `53789_editekjkd.jpg`…`53810_editekjkd.jpg`，与原图 `IMG_0001.JPG`…`IMG_0022.JPG` 完全对不上。
 
 **取证（真机 PHY110 / ColorOS，逐层定位）**：
-1. 输出目录实列：22 张 `DSC_*.JPG` 原图 vs 22 张 `<数字ID>_editekjkd.jpg`，一一对应但名字被换成数字。
+1. 输出目录实列：22 张 `IMG_*.JPG` 原图 vs 22 张 `<数字ID>_editekjkd.jpg`，一一对应但名字被换成数字。
 2. DataStore `imported_photos` 实读：URI 为 `content://media/picker/0/com.coloros.gallery3d.photopicker/media/53789`，存-name 为 `53794.jpg`。
-3. MediaStore 反查：`_id=53789` → `_display_name=DSC_8060.JPG`、`_data=/storage/emulated/0/DCIM/P图测试/DSC_8060.JPG`。
+3. MediaStore 反查：`_id=53789` → `_display_name=IMG_0001.JPG`、`_data=/storage/emulated/0/DCIM/<测试相册>/IMG_0001.JPG`。
 4. 枚举 picker URI 全部 9 列：`_display_name=53789.jpg`、`_data=/sdcard/.transforms/synthetic/picker/.../53789.jpg` —— **所有列都被 ColorOS 替换成数字 ID，无真名**。
 5. `ImagePipeline.outputName()` 本身正确，错在导入时 `displayNameFor()` 取了 picker 给的假名并持久化。
 
@@ -515,9 +515,32 @@ SSIM 低于 0.85 的原因（P1/P2）：设计稿状态栏 mock 高 72px，真�
 - `FaceLutRepository.kt`：applyPersisted 里 `repairedPhotos()` 把历史持久化的数字 ID 名自动迁移成真名。
 
 **真机验证（已通过）**：
-- 权限弹窗正常；授权后日志 `resolved picker id 53789 -> DSC_8060.JPG`。
-- 导入后图库显示 `DSC_8060.JPG`。
-- 批量转换输出 **`DSC_8060_edited.jpg`**（原图 `DSC_8060.JPG` 未动），符合 FR-012「原文件名 + `_edited` + 原扩展名」。
-- 恢复用户原有 23 张图库数据后，启动时 23 条 `repaired legacy name <数字ID>.jpg -> DSC_*.JPG` 全部迁移成功，图库 UI 全显 DSC 真名。
+- 权限弹窗正常；授权后日志 `resolved picker id 53789 -> IMG_0001.JPG`。
+- 导入后图库显示 `IMG_0001.JPG`。
+- 批量转换输出 **`DSC_8060_edited.jpg`**（原图 `IMG_0001.JPG` 未动），符合 FR-012「原文件名 + `_edited` + 原扩展名」。
+- 恢复用户原有 23 张图库数据后，启动时 23 条 `repaired legacy name <数字ID>.jpg -> IMG_*.JPG` 全部迁移成功，图库 UI 全显 DSC 真名。
 - 质量门全绿：assembleDebug / detekt 0 / lintDebug 0 / JVM 单测 13/13（75 tasks）。device_guard arm→restore 完成。
 - 已授权相册权限并保留；设备设置已恢复原值。
+
+### 16.15 R1.9 图库滚动条与拖选到边缘自动滚动到底（已修复验证，2026-12-01）
+
+**用户反馈**：图库导入很多图片超过预览窗口后，要有滚动条可拖动/可滑动；长按选择下拉拖动要能一直选到底。
+
+**grill-me 共识（Stage 0）**：目标为 P1 图库网格；滚动条内容超出时常驻、3px 细条 + 16dp 热区、拇指可拖；选择模式保持 R1.8.4 矩形框选，拖到顶/底边缘自动滚动（越贴边越快、停手持续滚）并持续追加选中；选择模式下拖滚动条只滚不选；不回退 LazyVerticalGrid。设计稿 R1.9 已经用户明确批准。
+
+**改动（4 文件）**：
+- `GalleryScreen.kt`：外层 Box 固定视口坐标（关键：不能把 viewport 挂在滚动列上，否则拿到的是内容总高 3348px 而非可视区 2480px，边缘速度恒为 0）；自绘 `GalleryScrollbar`（Canvas 3px 条 + 16dp 热区 + detectDragGestures 拖动跳转）；`updateEdgeSpeed` 按距边缘比例映射速度（48dp 区，最大 22px/帧）；LaunchedEffect 16ms 循环 `scrollBy`，滚动时把矩形终点按同量下移并 `selectInRect` 持续追加；selectMode 下事件仍被消费只连选，滚动条在网格外不触发连选。
+- `TestTags.kt`：新增 `GALLERY_SCROLLBAR`。
+- `requirement.md`：R1.9，新增 FR-032 / FR-033、M-19 / M-20。
+- `ui-design.html`：UI-SPEC vR1.9，P1 增 `gallery_scrollbar` 元素、gestures 增 `rect_select` / `edge_auto_scroll` / `scroll_vs_select` / `scrollbar_drag`；原型 JS 可演示滚动条跟随/拖动与边缘自动滚动。
+
+**真机验证（PHY110 / 88df9ca7，17 张图）**：
+- 滚动条节点 `com.facelut.studio:id/gallery_scrollbar` bounds `[1376,384][1440,2622]`（64px = 16dp 热区贴右），截图可见细条；8 张时按设计隐藏。
+- 非选择模式拖滚动条：首张从 `IMG20261122165700.jpg` 变为 `IMG20261115152250.jpg`，跳转生效。
+- 长按进入选择模式后拖滚动条：首张滚动位置变化、`已选 1 张` 保持不变 → 只滚不选。
+- 长按拖到屏幕底部边缘停住 4s：诊断确认边缘速度从 0→8.9→19.25px/帧，自动滚动循环 153 帧跑到 `value=532 max=532`（列表底部），停手期间持续滚动且不松手；结束后 `已选 6 张`（第一列全选，矩形宽由手势 x 决定），拖到右下角时计数 1→10（矩形覆盖区域随滚动持续追加）→ 「一直选到底」生效。
+- 最终移除诊断日志后重装回归：滚动条节点仍存在、图库正常。
+
+**质量门**：`./gradlew test detekt lintDebug assembleDebug` 全绿（75 tasks）；`check_init_order.py` 0 命中；device_guard arm→restore 完成。UI-SPEC JSON 与内联引擎 JS 语法校验通过；设计稿渲染 1080x2400 成功。
+
+**四态**：FR-032 已验证通过（auto + manual M-19）；FR-033 已验证通过（manual M-20，真机触摸事件序列取证）；AC-UI-01 P1 本轮未做像素比对（设计稿为 18 张 mock 占位图，真机为真实照片，语义不同），记「人工待执行」，其余页面未改动沿用上轮结果。

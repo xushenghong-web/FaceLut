@@ -65,6 +65,13 @@
   .appbar h1 { font: var(--t-title-m); color: var(--c-text); }
   .body-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s-page);
     display: flex; flex-direction: column; gap: var(--s-gap); }
+  /* R1.9 FR-032: 3px 细滚动条 + 16px 触控热区（仅在内容超出时显示） */
+  .page[data-page="P1"] { position: relative; }
+  .gallery-scrollbar { position: absolute; top: 56px; bottom: 64px; right: 0; width: 16px;
+    display: flex; justify-content: flex-end; cursor: grab; touch-action: none; }
+  .gallery-scrollbar:active { cursor: grabbing; }
+  .gallery-scrollbar .thumb { width: 3px; min-height: 24px; border-radius: 2px;
+    background: var(--c-divider); opacity: .9; }
   .card { background: var(--c-surface); border-radius: var(--radius); padding: 10px 12px; }
   .card-title { font: var(--t-title-m); color: var(--c-text); display: flex; justify-content: space-between; align-items: center; }
   .card-title b { font: var(--t-caption); color: var(--c-primary); }
@@ -254,6 +261,7 @@
             </template>
           </div>
         </div>
+        <div class="gallery-scrollbar" data-el="gallery_scrollbar" data-show="scrollbarVisible"><div class="thumb"></div></div>
         <div class="foot-hint foot-actions">
           <button class="btn secondary sm" data-el="btn_import_photos">导入</button>
           <button class="btn secondary sm" data-el="btn_delete_photos">删除</button>
@@ -384,7 +392,7 @@
 <script id="ui-spec" type="application/json">
 {
   "meta": { "app_name": "FaceLut", "application_id": "com.facelut.studio",
-            "base_viewport": "360x800dp@3x", "spec_version": "R1.8.2" },
+            "base_viewport": "360x800dp@3x", "spec_version": "R1.9" },
   "tokens": {
     "color": { "primary": "#F2A93B", "on_primary": "#261503", "surface": "#26262D",
                "background": "#151519", "text_primary": "#F2EFE9", "text_secondary": "#A6A1A9",
@@ -396,7 +404,7 @@
                  "preview_render": "draft_720_then_full_2048_cached_source_and_mask" }
   },
   "pages": [
-    { "id": "P1", "title": "图库", "start": true, "nav": "bottom_tabs", "frs": ["FR-001","FR-003","FR-011","FR-021","FR-025","FR-026","FR-027"] },
+    { "id": "P1", "title": "图库", "start": true, "nav": "bottom_tabs", "frs": ["FR-001","FR-003","FR-011","FR-021","FR-025","FR-026","FR-027","FR-032","FR-033"] },
     { "id": "P2", "title": "编辑标杆图", "nav": "push", "frs": ["FR-005","FR-006","FR-007","FR-008","FR-014","FR-018","FR-019","FR-020","FR-022","FR-023","FR-024","FR-028","FR-029","FR-031"] },
     { "id": "P4", "title": "批量转换", "nav": "push", "frs": ["FR-008","FR-009","FR-010","FR-011","FR-012","FR-013","FR-027","FR-030"] },
     { "id": "P5", "title": "设置", "nav": "bottom_tabs", "frs": ["FR-012","FR-015","FR-016"] }
@@ -410,6 +418,8 @@
     { "page":"P1", "id":"sel_count", "type":"text", "text":"已选 0 张", "testTag":"com.facelut.studio:id/sel_count", "fr":"FR-025" },
     { "page":"P1", "id":"photo_grid", "type":"list", "testTag":"com.facelut.studio:id/photo_grid", "fr":"FR-003" },
     { "page":"P1", "id":"photo_item", "type":"list_item", "testTag":"com.facelut.studio:id/photo_item_{id}", "fr":"FR-003" },
+    { "page":"P1", "id":"gallery_scrollbar", "type":"custom", "testTag":"com.facelut.studio:id/gallery_scrollbar", "fr":"FR-032",
+      "visual":"3px 细条 / #3a3a44 / 贴右侧；触控热区 16dp；拇指可拖动跳转；内容不超出时隐藏" },
     { "page":"P2", "id":"page_P2", "type":"page", "testTag":"com.facelut.studio:id/page_P2" },
     { "page":"P2", "id":"back_btn", "type":"button", "text":"返回", "testTag":"com.facelut.studio:id/back_btn", "fr":"FR-005" },
     { "page":"P2", "id":"edit_title", "type":"text", "testTag":"com.facelut.studio:id/edit_title", "fr":"FR-003" },
@@ -461,8 +471,8 @@
     { "page":"__tabs__", "id":"tab_settings", "type":"tab", "text":"设置", "testTag":"com.facelut.studio:id/tab_settings" }
   ],
   "states": {
-    "P1": { "vars": { "view":"ok", "resumable":false, "photoCount":"12",
-      "selectMode":false, "selectCount":"已选 0 张",
+    "P1": { "vars": { "view":"ok", "resumable":false, "photoCount":"18",
+      "selectMode":false, "selectCount":"已选 0 张", "scrollbarVisible":true,
       "photos": [
         { "id":"p1", "name":"IMG_0001.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
         { "id":"p2", "name":"IMG_0002.jpg", "faceTag":"人脸 2", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
@@ -475,7 +485,13 @@
         { "id":"p9", "name":"IMG_0009.jpg", "faceTag":"人脸 2", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
         { "id":"p10", "name":"IMG_0010.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
         { "id":"p11", "name":"IMG_0011.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
-        { "id":"p12", "name":"IMG_0012.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""}
+        { "id":"p12", "name":"IMG_0012.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
+        { "id":"p13", "name":"IMG_0013.jpg", "faceTag":"人脸 2", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""},
+        { "id":"p14", "name":"IMG_0014.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
+        { "id":"p15", "name":"IMG_0015.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
+        { "id":"p16", "name":"IMG_0016.jpg", "faceTag":"人脸 3", "hasFace":true, "dark":false,"artClass":"","selected":false,"selClass":""},
+        { "id":"p17", "name":"IMG_0017.jpg", "faceTag":"无人脸", "hasFace":false, "dark":false,"artClass":"noface","selected":false,"selClass":""},
+        { "id":"p18", "name":"IMG_0018.jpg", "faceTag":"人脸 1", "hasFace":true, "dark":true,"artClass":"dark","selected":false,"selClass":""}
       ] } },
     "P2": { "vars": { "view":"ok", "editName":"IMG_0001.jpg", "indexLabel":"1/3", "compare":false, "compareLabel":"效果",
       "faceOff":false, "rotate":0, "rotateLabel":"",
@@ -539,8 +555,14 @@
   ],
   "gestures": {
     "P1.photo_grid": {
-      "reselect_slide": "选择模式下松手后再滑动也持续连选：横向主导的滑动被消费为连选（滑过即追加），纵向滑动放行页面滚动；连选命中按线段采样覆盖斜线快速滑动的全部路过格子；长按进入与按住不松连选保留",
-      "fr": "FR-025"
+      "rect_select": "长按进入选择模式；起点到当前手指位置的轴对齐矩形覆盖的照片全部追加选中（R1.8.4 已验收语义），松手后再滑仍持续追加，按住不松同样生效",
+      "edge_auto_scroll": "拖选到网格顶部/底部边缘区（约 48dp）时列表自动滚动，越贴边速度越快（线性插值，手指停住也持续滚）；滚动中矩形选框内经过的照片持续追加选中，直到列表末尾；松手或移出边缘区即停；不回退 LazyVerticalGrid",
+      "scroll_vs_select": "选择模式下网格上的滑动始终连选、不放行页面滚动；浏览滚动改由右侧滚动条拖动或边缘自动滚动承担",
+      "fr": "FR-025, FR-026, FR-033"
+    },
+    "P1.gallery_scrollbar": {
+      "scrollbar_drag": "内容超出可视区时右侧常驻 3px 细条（#3a3a44，触控热区 16dp）；拇指随滚动同步，按住拇指上下拖可跳转到对应位置；照片不超出时隐藏；选择模式下仍可拖动，但只滚动、不连选",
+      "fr": "FR-032"
     },
     "P2.preview_big": {
       "pinch": "两指按两点中心缩放 1–4×，缩放中心为两指中点",
@@ -1062,6 +1084,68 @@
         if (timer) { clearTimeout(timer); timer = null; }
         target = null;
       });
+    });
+  })();
+  /* R1.9 FR-032/FR-033: 右侧细滚动条（可拖）+ 拖选到边缘自动滚动并持续连选 */
+  (function () {
+    var scroller = document.querySelector('#content [data-page="P1"] .body-scroll');
+    var bar = document.querySelector('#content [data-page="P1"] [data-el="gallery_scrollbar"]');
+    if (!scroller || !bar) return;
+    var thumb = bar.querySelector(".thumb");
+    var autoTimer = null;
+    function syncThumb() {
+      var max = scroller.scrollHeight - scroller.clientHeight;
+      var ratio = Math.min(0.75, scroller.clientHeight / scroller.scrollHeight);
+      var h = Math.max(24, Math.round(bar.clientHeight * ratio));
+      var travel = Math.max(0, bar.clientHeight - h);
+      thumb.style.height = h + "px";
+      thumb.style.marginTop = (max > 0 ? Math.round((scroller.scrollTop / max) * travel) : 0) + "px";
+      /* 设计稿默认态用 scrollbarVisible 示意“照片多到超出”的场景；真机按真实
+         scrollHeight > clientHeight 判断，二者在真实多图场景下行为一致。 */
+      var force = !!(window.__aad && window.__aad.state && window.__aad.state.vars &&
+        window.__aad.state.vars.P1 && window.__aad.state.vars.P1.scrollbarVisible);
+      bar.style.visibility = (max > 1 || force) ? "visible" : "hidden";
+    }
+    scroller.addEventListener("scroll", syncThumb);
+    window.addEventListener("resize", syncThumb);
+    setTimeout(syncThumb, 0);
+    bar.addEventListener("pointerdown", function (e) {
+      var max = scroller.scrollHeight - scroller.clientHeight;
+      var travel = bar.clientHeight - thumb.clientHeight;
+      if (max <= 0 || travel <= 0) return;
+      e.preventDefault();
+      var move = function (ev) {
+        var y = Math.max(0, Math.min(travel, ev.clientY - bar.getBoundingClientRect().top - thumb.clientHeight / 2));
+        scroller.scrollTop = (y / travel) * max;
+      };
+      var up = function () {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", up);
+      };
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", up);
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      if (!window.__aad || !window.__aad.state || window.__aad.state.page !== "P1") return;
+      var vars = window.__aad.state.vars && window.__aad.state.vars.P1;
+      if (!vars || !vars.selectMode) return;
+      var r = scroller.getBoundingClientRect(), edge = 48, speed = 0;
+      if (e.clientY < r.top + edge) speed = -Math.ceil(((r.top + edge - e.clientY) / edge) * 14);
+      else if (e.clientY > r.bottom - edge) speed = Math.ceil(((e.clientY - (r.bottom - edge)) / edge) * 14);
+      if (speed === 0) return;
+      autoTimer = setInterval(function () {
+        scroller.scrollTop += speed;
+        var hit = document.elementFromPoint(e.clientX, e.clientY);
+        var item = hit && hit.closest ? hit.closest('[data-el="photo_item"]') : null;
+        if (item && !item.classList.contains("picked")) {
+          item.classList.add("picked");
+          window.__aad.fire("photo_item", "click", { el: item });
+        }
+      }, 16);
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      document.addEventListener(ev, function () { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } });
     });
   })();
   /* R1.8: 底栏只在 P1/P5 显示（P2/P4 为无底栏 push 页） */

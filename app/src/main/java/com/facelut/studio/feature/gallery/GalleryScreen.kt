@@ -9,23 +9,29 @@ package com.facelut.studio.feature.gallery
 
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,19 +42,23 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,6 +78,8 @@ import com.facelut.studio.core.ui.theme.TextSecondary
 import com.facelut.studio.core.ui.theme.Warn
 import com.facelut.studio.feature.common.BottomTabs
 import com.facelut.studio.feature.common.PhotoArt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 @Suppress("ComposableParamOrder", "LongMethod", "LongParameterList")
@@ -83,7 +95,12 @@ fun GalleryScreen(
 ) {
     var showDeleteConfirm by remember { mutableStateOf(false) }
     val gridCoords = remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val viewportCoords = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val itemCoords = remember { mutableStateMapOf<String, LayoutCoordinates>() }
+    val scrollState = rememberScrollState()
+    val edgeSpeed = remember { mutableFloatStateOf(0f) }
+    val dragRect = remember { mutableStateOf<Pair<Offset, Offset>?>(null) }
+    val density = LocalDensity.current
     val selectedCount = state.photos.count { it.selected }
 
     // FR-025: the system back gesture leaves selection mode instead of the page.
@@ -124,6 +141,43 @@ fun GalleryScreen(
         }
     }
 
+    // FR-033: finger near the viewport edge maps to an auto-scroll speed; the
+    // closer to the edge, the faster. Kept as state so a stationary finger
+    // keeps scrolling until it leaves the edge zone or is lifted.
+    fun updateEdgeSpeed(screenY: Float) {
+        val viewport = viewportCoords.value ?: return
+        val top = viewport.localToScreen(Offset.Zero).y
+        val bottom = top + viewport.size.height
+        val zone = with(density) { EDGE_ZONE_DP.dp.toPx() }
+        val speed = when {
+            screenY < top + zone -> -((top + zone - screenY) / zone * MAX_EDGE_SPEED)
+            screenY > bottom - zone -> ((screenY - bottom + zone) / zone * MAX_EDGE_SPEED)
+            else -> 0f
+        }
+        edgeSpeed.floatValue = speed
+    }
+
+    fun stopAutoScroll() {
+        edgeSpeed.floatValue = 0f
+        dragRect.value = null
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            val speed = edgeSpeed.floatValue
+            val rect = dragRect.value
+            if (speed != 0f && rect != null) {
+                scrollState.scrollBy(speed)
+                // The grid scrolls with the content; shifting the stored rect
+                // in grid-local coords makes newly revealed rows fall inside it.
+                val moved = rect.second.copy(y = rect.second.y + speed)
+                dragRect.value = rect.first to moved
+                selectInRect(rect.first, moved)
+            }
+            delay(FRAME_INTERVAL_MS)
+        }
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -155,10 +209,16 @@ fun GalleryScreen(
                 )
             }
         }
-        Column(
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
+                .onGloballyPositioned { viewportCoords.value = it },
+        ) {
+        Column(
+            modifier = Modifier
+                .matchParentSize()
+                .verticalScroll(scrollState)
                 .padding(12.dp),
         ) {
             if (state.resumable) {
@@ -195,19 +255,26 @@ fun GalleryScreen(
                     .pointerInput(state.selectMode, state.photos.size) {
                         // FR-025: long press enters selection mode, then a held finger
                         // keeps appending every photo it slides across.
-                            var rectFrom: Offset? = null
-                            detectDragGesturesAfterLongPress(
+                        var rectFrom: Offset? = null
+                        detectDragGesturesAfterLongPress(
                             onDragStart = { pos ->
                                 breadcrumb("photo_item longpress")
                                 repo.setSelectMode(true)
                                 rectFrom = pos
+                                dragRect.value = pos to pos
                                 selectInRect(pos, pos)
                             },
                             onDrag = { change, _ ->
-                                rectFrom?.let { selectInRect(it, change.position) }
+                                rectFrom?.let { from ->
+                                    dragRect.value = from to change.position
+                                    selectInRect(from, change.position)
+                                    gridCoords.value?.let { grid ->
+                                        updateEdgeSpeed(grid.localToScreen(change.position).y)
+                                    }
+                                }
                             },
-                            onDragEnd = { rectFrom = null },
-                            onDragCancel = { rectFrom = null },
+                            onDragEnd = { rectFrom = null; stopAutoScroll() },
+                            onDragCancel = { rectFrom = null; stopAutoScroll() },
                         )
                     }
                     .pointerInput(state.selectMode, state.photos.size) {
@@ -224,15 +291,23 @@ fun GalleryScreen(
                                 if (pressed.isEmpty()) {
                                     started = false
                                     rectStart = null
+                                    stopAutoScroll()
                                     continue
                                 }
                                 val pos = pressed[0].position
                                 if (!started) {
                                     started = true
                                     rectStart = pos
+                                    dragRect.value = pos to pos
                                     continue
                                 }
-                                rectStart?.let { selectInRect(it, pos) }
+                                rectStart?.let { from ->
+                                    dragRect.value = from to pos
+                                    selectInRect(from, pos)
+                                    gridCoords.value?.let { grid ->
+                                        updateEdgeSpeed(grid.localToScreen(pos).y)
+                                    }
+                                }
                                 pressed.forEach { it.consume() }
                             }
                         }
@@ -268,6 +343,15 @@ fun GalleryScreen(
                     }
                 }
             }
+        }
+        // FR-032: the scrollbar lives outside the scrollable column so it
+        // stays pinned to the right edge; dragging it never reaches the grid
+        // gesture handlers, so selection stays untouched.
+        GalleryScrollbar(
+            state = scrollState,
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+            onDragStart = { stopAutoScroll() },
+        )
         }
         Row(
             modifier = Modifier.fillMaxWidth().background(Background).padding(horizontal = 12.dp, vertical = 8.dp),
@@ -435,3 +519,64 @@ private fun PhotoItem(
 }
 
 private const val PHOTO_COLUMNS = 3
+private const val EDGE_ZONE_DP = 48f
+private const val MAX_EDGE_SPEED = 22f
+private const val FRAME_INTERVAL_MS = 16L
+private const val SCROLLBAR_WIDTH_DP = 3f
+private const val SCROLLBAR_HIT_WIDTH_DP = 16f
+private const val MIN_THUMB_DP = 24f
+
+/**
+ * FR-032: a 3px scrollbar with a 16dp touch target. Canvas is used instead of
+ * the Material3 scrollbar so the visual spec stays exact while the thumb can
+ * still be dragged; the wide hit area keeps it grabbable on a phone.
+ */
+@Composable
+private fun GalleryScrollbar(
+    state: ScrollState,
+    modifier: Modifier = Modifier,
+    onDragStart: () -> Unit = {},
+) {
+    val max = state.maxValue
+    val viewport = state.viewportSize
+    if (max <= 0 || viewport <= 0) return
+    val thumbRatio = (viewport.toFloat() / (max + viewport).toFloat()).coerceIn(0f, 1f)
+    val progress = (state.value.toFloat() / max.toFloat()).coerceIn(0f, 1f)
+    var dragAnchor by remember { mutableStateOf<Pair<Float, Int>?>(null) }
+    val scope = rememberCoroutineScope()
+
+    Canvas(
+        modifier = modifier
+            .width(SCROLLBAR_HIT_WIDTH_DP.dp)
+            .pointerInput(max) {
+                detectDragGestures(
+                    onDragStart = { pos ->
+                        onDragStart()
+                        dragAnchor = pos.y to state.value
+                    },
+                    onDrag = { change, _ ->
+                        change.consume()
+                        val anchor = dragAnchor
+                        val thumbHeight = (size.height * thumbRatio).coerceAtLeast(MIN_THUMB_DP.dp.toPx())
+                        val travel = size.height - thumbHeight
+                        if (anchor != null && travel > 0f) {
+                            val target = anchor.second + ((change.position.y - anchor.first) / travel) * max
+                            scope.launch { state.scrollTo(target.toInt().coerceIn(0, max)) }
+                        }
+                    },
+                    onDragEnd = { dragAnchor = null },
+                    onDragCancel = { dragAnchor = null },
+                )
+            }
+            .testTag(TestTags.GALLERY_SCROLLBAR),
+    ) {
+        val barWidth = SCROLLBAR_WIDTH_DP.dp.toPx()
+        val thumbHeight = (size.height * thumbRatio).coerceAtLeast(MIN_THUMB_DP.dp.toPx())
+        val y = (size.height - thumbHeight) * progress
+        drawRect(
+            color = Divider,
+            topLeft = Offset(size.width - barWidth, y),
+            size = Size(barWidth, thumbHeight),
+        )
+    }
+}
