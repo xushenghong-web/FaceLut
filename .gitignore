@@ -20,3 +20,11 @@ appdev/test/shots/
 # Logs
 logs/
 *.log
+
+# Signing (never commit)
+*.jks
+*.keystore
+keystore.properties
+
+# Interaction test evidence binaries (local-only)
+appdev/test/tc-results/shots/
